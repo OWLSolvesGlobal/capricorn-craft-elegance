@@ -14,8 +14,8 @@ const testimonials = [
   },
   {
     quote: "Flawless craftsmanship and timeless elegance in every piece.",
-    client: "Cobblers Cove",
-    title: "Boutique Hotel",
+    client: "Marriot Group",
+    title: "Luxury Hotel Group",
   },
 ];
 
