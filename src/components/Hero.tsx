@@ -21,7 +21,7 @@ const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <div className="relative z-10 text-center px-5 max-w-5xl mx-auto">
         <h2 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 animate-fade-up">
           Draping the world, in luxury.
         </h2>
