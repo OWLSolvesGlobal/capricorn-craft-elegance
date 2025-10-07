@@ -22,9 +22,9 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
-        <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 animate-fade-up">
+        <h2 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 animate-fade-up">
           Draping the world, in luxury.
-        </h1>
+        </h2>
         <p className="text-xl md:text-2xl text-white/90 mb-4 font-light max-w-3xl mx-auto animate-fade-up" style={{ animationDelay: "0.2s" }}>
           Master Craftsmanship in Luxury Soft Furnishings
         </p>
