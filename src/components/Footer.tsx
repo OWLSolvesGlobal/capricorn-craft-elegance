@@ -17,7 +17,7 @@ const Footer = () => {
           {/* Logo and Tagline */}
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <img src={logo} alt="Capricorn Drapery" className="h-16 w-16" />
+              <img src={logo} alt="Capricorn Drapery" className="h-20 w-20" />
               <span className="font-display text-xl font-semibold text-primary">
                 Capricorn Drapery
               </span>
