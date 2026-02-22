@@ -35,10 +35,7 @@ const Navigation = () => {
             onClick={() => scrollToSection("hero")}
             className="flex items-center space-x-3 transition-transform hover:scale-105"
           >
-            <img src={logo} alt="Capricorn Drapery" className="h-28 w-28" />
-            <span className="font-display text-xl font-semibold text-primary hidden sm:inline">
-              Capricorn Drapery
-            </span>
+            <img src={logo} alt="Capricorn Drapery" className="h-28 w-28 rounded-lg bg-white/90 p-1" />
           </button>
 
           {/* Desktop Navigation */}
