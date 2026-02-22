@@ -16,7 +16,7 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Basic validation
     if (!formData.name || !formData.email || !formData.message) {
       toast({
@@ -66,7 +66,7 @@ const Contact = () => {
                   <Phone className="w-6 h-6 text-primary mt-1" />
                   <div>
                     <p className="font-medium">Phone</p>
-                    <p className="text-muted-foreground">Available upon request</p>
+                    <p className="text-muted-foreground">+1 (246) 426-1558</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
