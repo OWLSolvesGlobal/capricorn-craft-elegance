@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/transparent_logo.png";
+import logo from "@/assets/new_logo.png";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
