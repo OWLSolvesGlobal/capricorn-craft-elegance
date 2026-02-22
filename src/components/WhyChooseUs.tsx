@@ -24,10 +24,10 @@ const WhyChooseUs = () => {
       <div className="container mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-primary">
-            Why Choose Us
+            Why Choose Capricorn Drapery
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Trusted by Barbados' finest 5-star hotels and luxury residences
+            Barbados' most trusted luxury drapery and soft furnishings company
           </p>
         </div>
 

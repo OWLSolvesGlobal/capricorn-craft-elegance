@@ -25,10 +25,10 @@ const Testimonials = () => {
       <div className="container mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-primary">
-            Client Reviews
+            What 5-Star Hotels Say About Our Drapery
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Hear from Barbados' most prestigious establishments
+            Trusted by Barbados' most prestigious hotels and luxury establishments
           </p>
         </div>
 

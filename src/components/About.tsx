@@ -1,10 +1,10 @@
 const About = () => {
   return (
-    <section id="about" className="py-24 bg-background">
+    <section id="about" className="py-24 bg-background" aria-label="About Capricorn Drapery">
       <div className="container mx-auto px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-8 text-primary animate-fade-up">
-            Our Legacy
+            Barbados' Premier Drapery Company Since 1988
           </h2>
           <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
             <p className="animate-fade-up" style={{ animationDelay: "0.1s" }}>

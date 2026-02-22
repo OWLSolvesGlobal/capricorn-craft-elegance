@@ -10,7 +10,10 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" itemScope itemType="https://schema.org/LocalBusiness">
+      <meta itemProp="name" content="Capricorn Drapery" />
+      <meta itemProp="telephone" content="+1-246-426-1558" />
+      <meta itemProp="email" content="info@capricorndrapery.com" />
       <Navigation />
       <main>
         <Hero />
