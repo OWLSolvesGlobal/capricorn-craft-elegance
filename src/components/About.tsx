@@ -8,16 +8,26 @@ const About = () => {
           </h2>
           <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
             <p className="animate-fade-up" style={{ animationDelay: "0.1s" }}>
-              Since 1988, <span className="font-semibold text-foreground">Capricorn Drapery</span> has been synonymous with excellence in luxury soft furnishings across Barbados. What began as a family vision has evolved into an industry-leading workshop, trusted by the island's most prestigious 5-star hotels and luxury residences.
+              Since 1988, <span className="font-semibold text-foreground">Capricorn Drapery</span> has defined luxury
+              soft furnishings in Barbados. Founded by husband-and-wife team Marion and Hugh Thompson in their home, the
+              company was built on craftsmanship, discipline, and an uncompromising commitment to quality.
             </p>
             <p className="animate-fade-up" style={{ animationDelay: "0.2s" }}>
-              Our commitment to perfection is reflected in every curtain, blind, headboard, bed skirt, cushion, and lounger pad we craft. We combine time-honored techniques with cutting-edge automation and AI-driven precision, ensuring that each piece meets the highest standards of quality and sophistication.
+              Marion brought refined UK dressmaking expertise, while Hugh applied strong business leadership to grow the
+              workshop into a trusted name for 5-star hotels, luxury villas, and private residences across the island.
             </p>
             <p className="animate-fade-up" style={{ animationDelay: "0.3s" }}>
-              At Capricorn Drapery, we don't just create soft furnishings — we craft experiences of timeless elegance that transform spaces into sanctuaries of luxury.
+              Today, we specialize in custom curtains, blinds, headboards, cushions, upholstery, and bespoke soft
+              furnishings — combining traditional craftsmanship with modern precision to deliver flawless results.
+            </p>
+            <p className="animate-fade-up" style={{ animationDelay: "0.3s" }}>
+              At Capricorn Drapery, quality isn’t an option. It’s our standard — every time.
             </p>
           </div>
-          <div className="mt-12 flex justify-center items-center space-x-8 animate-fade-up" style={{ animationDelay: "0.4s" }}>
+          <div
+            className="mt-12 flex justify-center items-center space-x-8 animate-fade-up"
+            style={{ animationDelay: "0.4s" }}
+          >
             <div className="text-center">
               <div className="text-4xl font-display font-bold text-primary">35+</div>
               <div className="text-sm text-muted-foreground mt-1">Years of Excellence</div>
