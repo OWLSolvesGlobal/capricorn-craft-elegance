@@ -11,7 +11,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="hero" className="relative h-screen flex items-center justify-center overflow-hidden">
+    <header id="hero" className="relative h-screen flex items-center justify-center overflow-hidden" role="banner">
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -22,14 +22,14 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-5 max-w-5xl mx-auto">
-        <h2 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 animate-fade-up">
-          Draping the world, in luxury.
-        </h2>
+        <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 animate-fade-up">
+          Luxury Curtains, Blinds & Drapery in Barbados
+        </h1>
         <p className="text-xl md:text-2xl text-white/90 mb-4 font-light max-w-3xl mx-auto animate-fade-up" style={{ animationDelay: "0.2s" }}>
-          Master Craftsmanship in Luxury Soft Furnishings
+          Master Craftsmanship in Custom Soft Furnishings Since 1988
         </p>
         <p className="text-base md:text-lg text-white/80 mb-10 font-light animate-fade-up" style={{ animationDelay: "0.3s" }}>
-          Since 1988
+          Trusted by 5-Star Hotels &amp; Luxury Residences
         </p>
         <Button
           onClick={() => scrollToSection("craftsmanship")}
@@ -48,7 +48,7 @@ const Hero = () => {
       >
         <ChevronDown size={32} />
       </button>
-    </section>
+    </header>
   );
 };
 

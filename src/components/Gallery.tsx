@@ -6,12 +6,12 @@ import loungersImg from "@/assets/loungers.jpg";
 import upholsteryImg from "@/assets/upholstery.jpg";
 
 const galleryImages = [
-  { src: curtainsImg, alt: "Luxury Curtains" },
-  { src: blindsImg, alt: "Custom Blinds" },
-  { src: headboardsImg, alt: "Bespoke Headboards" },
-  { src: bedskirtsImg, alt: "Elegant Bed Skirts" },
-  { src: loungersImg, alt: "Resort Lounger Pads" },
-  { src: upholsteryImg, alt: "Premium Upholstery" },
+  { src: curtainsImg, alt: "Luxury custom curtains installed in Barbados hotel by Capricorn Drapery" },
+  { src: blindsImg, alt: "Custom window blinds and treatments by Capricorn Drapery Barbados" },
+  { src: headboardsImg, alt: "Bespoke upholstered headboard crafted by Capricorn Drapery" },
+  { src: bedskirtsImg, alt: "Elegant tailored bed skirts for luxury Barbados residences" },
+  { src: loungersImg, alt: "Resort-quality lounger pads for Caribbean hotels and resorts" },
+  { src: upholsteryImg, alt: "Premium bespoke upholstery services by Capricorn Drapery Barbados" },
 ];
 
 const Gallery = () => {
@@ -20,10 +20,10 @@ const Gallery = () => {
       <div className="container mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-primary">
-            Gallery
+            Our Luxury Drapery Portfolio
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A showcase of our finest work
+            A showcase of custom curtains, blinds &amp; soft furnishings crafted in Barbados
           </p>
         </div>
 
@@ -37,6 +37,7 @@ const Gallery = () => {
               <img
                 src={image.src}
                 alt={image.alt}
+                loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />

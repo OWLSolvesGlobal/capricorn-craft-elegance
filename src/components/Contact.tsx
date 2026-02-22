@@ -42,10 +42,10 @@ const Contact = () => {
       <div className="container mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-primary">
-            Let's Craft Excellence Together
+            Get a Free Drapery Consultation
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to transform your space with luxury soft furnishings? Get in touch with us.
+            Ready to transform your space with custom curtains, blinds or soft furnishings? Contact us for a free quote.
           </p>
         </div>
 
