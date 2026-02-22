@@ -13,22 +13,25 @@ const Hero = () => {
   return (
     <header id="hero" className="relative h-screen flex items-center justify-center overflow-hidden" role="banner">
       {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      >
+      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroImage})` }}>
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60" />
       </div>
 
       {/* Content */}
       <div className="relative z-10 text-center px-5 max-w-5xl mx-auto">
         <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 animate-fade-up">
-          Luxury Curtains, Blinds & Drapery in Barbados
+          Luxury Curtains, Blinds & Drapery across Barbados
         </h1>
-        <p className="text-xl md:text-2xl text-white/90 mb-4 font-light max-w-3xl mx-auto animate-fade-up" style={{ animationDelay: "0.2s" }}>
+        <p
+          className="text-xl md:text-2xl text-white/90 mb-4 font-light max-w-3xl mx-auto animate-fade-up"
+          style={{ animationDelay: "0.2s" }}
+        >
           Master Craftsmanship in Custom Soft Furnishings Since 1988
         </p>
-        <p className="text-base md:text-lg text-white/80 mb-10 font-light animate-fade-up" style={{ animationDelay: "0.3s" }}>
+        <p
+          className="text-base md:text-lg text-white/80 mb-10 font-light animate-fade-up"
+          style={{ animationDelay: "0.3s" }}
+        >
           Trusted by 5-Star Hotels &amp; Luxury Residences
         </p>
         <Button
