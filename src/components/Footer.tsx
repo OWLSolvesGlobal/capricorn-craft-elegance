@@ -1,4 +1,4 @@
-import logo from "@/assets/transparent_logo.png";
+import logo from "@/assets/new_logo.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
