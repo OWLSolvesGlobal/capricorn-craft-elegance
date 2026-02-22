@@ -16,11 +16,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Logo and Tagline */}
           <div>
-            <div className="flex items-center space-x-3 mb-4">
-              <img src={logo} alt="Capricorn Drapery" className="h-28 w-28" />
-              <span className="font-display text-xl font-semibold text-primary">
-                Capricorn Drapery
-              </span>
+            <div className="flex items-center mb-4">
+              <img src={logo} alt="Capricorn Drapery" className="h-28 w-28 rounded-lg bg-white/90 p-1" />
             </div>
             <p className="text-sm text-muted-foreground italic mb-2">Excellence, Perfected.</p>
             <p className="text-xs text-muted-foreground">
