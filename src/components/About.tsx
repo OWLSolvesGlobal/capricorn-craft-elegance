@@ -13,8 +13,9 @@ const About = () => {
               company was built on craftsmanship, discipline, and an uncompromising commitment to quality.
             </p>
             <p className="animate-fade-up" style={{ animationDelay: "0.2s" }}>
-              Marion brought refined UK dressmaking expertise, while Hugh applied strong business leadership to grow the
-              workshop into a trusted name for 5-star hotels, luxury villas, and private residences across the island.
+              After migrating from the UK, Marion brought refined dressmaking expertise, while Hugh applied strong
+              business leadership to grow the workshop into a trusted name for 5-star hotels, luxury villas, and private
+              residences across the island.
             </p>
             <p className="animate-fade-up" style={{ animationDelay: "0.3s" }}>
               Today, we specialize in custom curtains, blinds, headboards, cushions, upholstery, and bespoke soft
