@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Trash2, ImagePlus, X, Loader2 } from "lucide-react";
 import { SERVICE_TYPES, FABRIC_OPTIONS, SERVICE_SUB_OPTIONS } from "@/lib/constants";
+import { PRICE_LIST, HARDWARE_PRICES, PriceEntry } from "@/lib/priceList";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface LineItem {
@@ -69,6 +70,13 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
   const itemSubOptions = item.sub_options ?? {};
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
+
+  // Price suggestions for the selected service type
+  const servicePrices = PRICE_LIST[item.service_type] || [];
+  const showHardware = ["Curtains & Drapery", "Blinds & Shades"].includes(item.service_type);
+  const availablePrices: PriceEntry[] = showHardware
+    ? [...servicePrices, ...HARDWARE_PRICES]
+    : servicePrices;
 
   const updateSubOption = (key: string, value: string) => {
     onUpdate(item.id, "sub_options", { ...itemSubOptions, [key]: value });
@@ -201,8 +209,49 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
         </div>
       </div>
 
-      {/* Row 4: Pricing + Image */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-4">
+      {/* Row 4: Price Suggestion + Pricing + Image */}
+      <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mt-4">
+        {availablePrices.length > 0 && (
+          <div className="space-y-2">
+            <Label>Quick Price</Label>
+            <Select
+              value=""
+              onValueChange={(v) => {
+                const entry = availablePrices.find((p) => p.label === v);
+                if (entry) {
+                  onUpdate(item.id, "unit_price", entry.price);
+                  if (!item.description) {
+                    onUpdate(item.id, "description", entry.label);
+                  }
+                  if (entry.fabricEstimate && !item.notes) {
+                    onUpdate(item.id, "notes", `Est. fabric: ${entry.fabricEstimate}`);
+                  }
+                }
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select item…" />
+              </SelectTrigger>
+              <SelectContent>
+                {servicePrices.length > 0 && servicePrices.map((p) => (
+                  <SelectItem key={p.label} value={p.label}>
+                    {p.label} — ${p.price.toFixed(2)} / {p.unit}
+                  </SelectItem>
+                ))}
+                {showHardware && (
+                  <>
+                    <SelectItem value="__divider" disabled>── Hardware & Materials ──</SelectItem>
+                    {HARDWARE_PRICES.map((p) => (
+                      <SelectItem key={p.label} value={p.label}>
+                        {p.label} — ${p.price.toFixed(2)} / {p.unit}
+                      </SelectItem>
+                    ))}
+                  </>
+                )}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
         <div className="space-y-2">
           <Label>Unit Price ($)</Label>
           <Input type="number" min={0} step={0.01} value={item.unit_price || ""} onChange={(e) => onUpdate(item.id, "unit_price", parseFloat(e.target.value) || 0)} />
