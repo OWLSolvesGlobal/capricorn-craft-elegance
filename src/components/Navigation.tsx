@@ -71,6 +71,12 @@ const Navigation = () => {
             >
               Contact Us
             </Button>
+            <Button
+              onClick={() => window.location.href = "/quotes"}
+              variant="outline"
+            >
+              Staff Quotes
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
