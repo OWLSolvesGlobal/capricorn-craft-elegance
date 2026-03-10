@@ -77,8 +77,6 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
   const availablePrices: PriceEntry[] = showHardware
     ? [...servicePrices, ...HARDWARE_PRICES]
     : servicePrices;
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [uploading, setUploading] = useState(false);
 
   const updateSubOption = (key: string, value: string) => {
     onUpdate(item.id, "sub_options", { ...itemSubOptions, [key]: value });
