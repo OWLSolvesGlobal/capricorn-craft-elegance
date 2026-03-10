@@ -116,7 +116,7 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
             <div key={opt.key} className="space-y-2">
               <Label>{opt.label}</Label>
               <Select
-                value={item.sub_options[opt.key] || ""}
+                value={itemSubOptions[opt.key] || ""}
                 onValueChange={(v) => updateSubOption(opt.key, v)}
               >
                 <SelectTrigger>
