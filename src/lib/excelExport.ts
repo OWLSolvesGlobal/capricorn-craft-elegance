@@ -27,86 +27,90 @@ interface QuoteData {
 
 export function generateQuoteExcel(quote: QuoteData) {
   const wb = XLSX.utils.book_new();
-
   const rows: (string | number)[][] = [];
 
   // Company header
   rows.push([COMPANY_INFO.name]);
+  rows.push([COMPANY_INFO.established]);
   rows.push([COMPANY_INFO.address]);
-  rows.push([`Phone: ${COMPANY_INFO.phone}  |  Email: ${COMPANY_INFO.email}`]);
+  rows.push([`Tel: ${COMPANY_INFO.phone}  Fax: ${COMPANY_INFO.fax}`]);
+  rows.push([`E-mail: ${COMPANY_INFO.email}`]);
+  rows.push([`VAT Registration: ${COMPANY_INFO.vatRegistration}`, "", "", `Quotation No. ${quote.quote_number}`]);
+  rows.push([`Website: ${COMPANY_INFO.website}`, "", "", "QUOTATION"]);
   rows.push([]);
 
-  // Quote info
-  rows.push(["QUOTATION"]);
-  rows.push(["Quote #:", quote.quote_number, "", "Date:", new Date(quote.created_at).toLocaleDateString()]);
-  rows.push([]);
-
-  // Client info
-  rows.push(["Client Details"]);
-  rows.push(["Name:", quote.client_name]);
-  rows.push(["Email:", quote.client_email]);
-  rows.push(["Phone:", quote.client_phone]);
-  rows.push(["Address:", quote.client_address]);
-  if (quote.notes) rows.push(["Notes:", quote.notes]);
+  // Customer section
+  rows.push(["Customer"]);
+  const dateStr = new Date(quote.created_at).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  rows.push(["Name:", quote.client_name.toUpperCase(), "Date:", dateStr]);
+  rows.push(["Address:", (quote.client_address || "").toUpperCase(), "Po No.:", ""]);
+  rows.push(["Phone:", quote.client_phone || "", "Re:", quote.notes || ""]);
   rows.push([]);
 
   // Items header
-  rows.push([
-    "Service",
-    "Description",
-    "Location",
-    "W",
-    "H",
-    "Return/T",
-    "Fabric",
-    "Qty",
-    "Unit Price ($)",
-    "Labour ($)",
-    "Line Total ($)",
-  ]);
+  rows.push(["Qty", "Description", "Unit Price", "TOTAL"]);
 
   let subtotal = 0;
-  let totalLabour = 0;
 
   quote.items.forEach((item) => {
     const lineTotal = item.quantity * item.unit_price + item.labour_cost;
-    subtotal += item.quantity * item.unit_price;
-    totalLabour += item.labour_cost;
+    subtotal += lineTotal;
+
+    // Build description like the real templates
+    let desc = item.description || item.service_type;
+    if (item.location) {
+      desc = `${item.location} — ${desc}`;
+    }
+    const dims = [item.width, item.height, item.return_thickness].filter((v) => v && v > 0);
+    if (dims.length > 0) {
+      desc += ` (${dims.join(" x ")})`;
+    }
+    if (item.fabric && item.fabric !== "TBD - To Be Confirmed") {
+      desc += ` — ${item.fabric}`;
+    }
 
     rows.push([
-      item.service_type,
-      item.description,
-      item.location,
-      item.width,
-      item.height,
-      item.return_thickness,
-      item.fabric,
-      item.quantity,
-      item.unit_price,
-      item.labour_cost,
+      item.quantity > 0 ? item.quantity : "",
+      desc.toUpperCase(),
+      item.unit_price > 0 ? item.unit_price : "",
       lineTotal,
     ]);
   });
 
   rows.push([]);
-  const grandSubtotal = subtotal + totalLabour;
-  const vat = grandSubtotal * VAT_RATE;
-  const grandTotal = grandSubtotal + vat;
 
-  rows.push(["", "", "", "", "", "", "", "", "", "Materials Subtotal:", subtotal]);
-  rows.push(["", "", "", "", "", "", "", "", "", "Labour Total:", totalLabour]);
-  rows.push(["", "", "", "", "", "", "", "", "", "Subtotal:", grandSubtotal]);
-  rows.push(["", "", "", "", "", "", "", "", "", "VAT (17.5%):", vat]);
-  rows.push(["", "", "", "", "", "", "", "", "", "GRAND TOTAL:", grandTotal]);
+  // Payment terms
+  rows.push([COMPANY_INFO.depositTerms]);
+  rows.push([COMPANY_INFO.bankDetails.bank]);
+  rows.push([`${COMPANY_INFO.bankDetails.branch}. ACCOUNT NO: ${COMPANY_INFO.bankDetails.accountNo}`]);
+  rows.push([`IN NAME OF: ${COMPANY_INFO.bankDetails.accountName}. TRANSIT NO ${COMPANY_INFO.bankDetails.transitNo}`]);
+  rows.push([`SWIFT CODE: ${COMPANY_INFO.bankDetails.swiftCode} (FOR INTERNATIONAL BANK TRANSFERS)`]);
+  rows.push([]);
+
+  // Totals
+  const vat = subtotal * VAT_RATE;
+  const grandTotal = subtotal + vat;
+
+  rows.push(["", "", "Subtotal:", subtotal]);
+  rows.push(["", "", "17.5% VAT:", vat]);
+  rows.push(["", "", "TOTAL:", grandTotal]);
+  rows.push([]);
+  rows.push([COMPANY_INFO.tagline]);
 
   const ws = XLSX.utils.aoa_to_sheet(rows);
 
   // Set column widths
   ws["!cols"] = [
-    { wch: 22 }, { wch: 20 }, { wch: 18 }, { wch: 8 }, { wch: 8 },
-    { wch: 10 }, { wch: 16 }, { wch: 6 }, { wch: 14 }, { wch: 14 }, { wch: 14 },
+    { wch: 14 },
+    { wch: 50 },
+    { wch: 14 },
+    { wch: 16 },
   ];
 
-  XLSX.utils.book_append_sheet(wb, ws, "Quote");
+  XLSX.utils.book_append_sheet(wb, ws, "Quotation");
   XLSX.writeFile(wb, `${quote.quote_number}.xlsx`);
 }

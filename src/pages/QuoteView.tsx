@@ -4,8 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { generateQuoteExcel } from "@/lib/excelExport";
-import { VAT_RATE } from "@/lib/constants";
-import { ArrowLeft, Download } from "lucide-react";
+import { VAT_RATE, COMPANY_INFO } from "@/lib/constants";
+import { ArrowLeft, Download, Printer } from "lucide-react";
 
 const QuoteView = () => {
   const { id } = useParams<{ id: string }>();
@@ -46,9 +46,7 @@ const QuoteView = () => {
     return <div className="min-h-screen flex items-center justify-center bg-background text-muted-foreground">Loading...</div>;
   }
 
-  const materialsSubtotal = items.reduce((s, i) => s + i.quantity * i.unit_price, 0);
-  const labourTotal = items.reduce((s, i) => s + i.labour_cost, 0);
-  const subtotal = materialsSubtotal + labourTotal;
+  const subtotal = items.reduce((s, i) => s + i.quantity * i.unit_price + i.labour_cost, 0);
   const vat = subtotal * VAT_RATE;
   const grandTotal = subtotal + vat;
 
@@ -56,91 +54,184 @@ const QuoteView = () => {
     generateQuoteExcel({ ...quote, items });
   };
 
+  const handlePrint = () => {
+    window.print();
+  };
+
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8 max-w-5xl">
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon" onClick={() => navigate("/quotes")}>
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-            <div>
-              <h1 className="text-2xl font-display text-foreground">{quote.quote_number}</h1>
-              <p className="text-sm text-muted-foreground">{new Date(quote.created_at).toLocaleDateString()}</p>
-            </div>
-          </div>
-          <Button onClick={handleDownload}>
-            <Download className="h-4 w-4 mr-2" /> Download Excel
+    <div className="min-h-screen bg-muted/30">
+      {/* Action bar - hidden on print */}
+      <div className="print:hidden bg-background border-b border-border sticky top-0 z-10">
+        <div className="container mx-auto px-4 py-3 max-w-4xl flex items-center justify-between">
+          <Button variant="ghost" size="sm" onClick={() => navigate("/quotes")}>
+            <ArrowLeft className="h-4 w-4 mr-2" /> Back to Quotes
           </Button>
-        </div>
-
-        {/* Client Details */}
-        <div className="bg-card border border-border rounded-lg p-6 mb-6">
-          <h2 className="text-lg font-display text-foreground mb-3">Client Details</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
-            <div><span className="text-muted-foreground">Name:</span> <span className="text-foreground">{quote.client_name}</span></div>
-            <div><span className="text-muted-foreground">Email:</span> <span className="text-foreground">{quote.client_email}</span></div>
-            <div><span className="text-muted-foreground">Phone:</span> <span className="text-foreground">{quote.client_phone}</span></div>
-            <div><span className="text-muted-foreground">Address:</span> <span className="text-foreground">{quote.client_address}</span></div>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={handlePrint}>
+              <Printer className="h-4 w-4 mr-2" /> Print
+            </Button>
+            <Button size="sm" onClick={handleDownload}>
+              <Download className="h-4 w-4 mr-2" /> Download Excel
+            </Button>
           </div>
-          {quote.notes && (
-            <div className="mt-3 text-sm"><span className="text-muted-foreground">Notes:</span> <span className="text-foreground">{quote.notes}</span></div>
-          )}
         </div>
+      </div>
 
-        {/* Items Table */}
-        <div className="bg-card border border-border rounded-lg p-6 mb-6 overflow-x-auto">
-          <h2 className="text-lg font-display text-foreground mb-3">Items</h2>
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-left text-muted-foreground">
-                <th className="pb-2 pr-3">Service</th>
-                <th className="pb-2 pr-3">Description</th>
-                <th className="pb-2 pr-3">Location</th>
-                <th className="pb-2 pr-3">W×H×R</th>
-                <th className="pb-2 pr-3">Fabric</th>
-                <th className="pb-2 pr-3 text-right">Qty</th>
-                <th className="pb-2 pr-3 text-right">Unit $</th>
-                <th className="pb-2 pr-3 text-right">Labour $</th>
-                <th className="pb-2 text-right">Total $</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((item) => (
-                <tr key={item.id} className="border-b border-border/50">
-                  <td className="py-2 pr-3 text-foreground">{item.service_type}</td>
-                  <td className="py-2 pr-3 text-foreground">{item.description}</td>
-                  <td className="py-2 pr-3 text-foreground">{item.location}</td>
-                  <td className="py-2 pr-3 text-foreground">{item.width}×{item.height}×{item.return_thickness}</td>
-                  <td className="py-2 pr-3 text-foreground">{item.fabric}</td>
-                  <td className="py-2 pr-3 text-right text-foreground">{item.quantity}</td>
-                  <td className="py-2 pr-3 text-right text-foreground">{item.unit_price.toFixed(2)}</td>
-                  <td className="py-2 pr-3 text-right text-foreground">{item.labour_cost.toFixed(2)}</td>
-                  <td className="py-2 text-right font-medium text-foreground">{(item.quantity * item.unit_price + item.labour_cost).toFixed(2)}</td>
+      {/* Quotation Document */}
+      <div className="container mx-auto px-4 py-8 max-w-4xl print:max-w-none print:p-0">
+        <div className="bg-card border border-border rounded-lg shadow-sm print:border-none print:shadow-none print:rounded-none">
+          {/* Company Header */}
+          <div className="p-8 pb-4 border-b border-border">
+            <div className="flex justify-between items-start">
+              <div>
+                <h1 className="text-2xl font-bold tracking-wide text-foreground">{COMPANY_INFO.name}</h1>
+                <p className="text-xs text-muted-foreground mt-0.5">{COMPANY_INFO.established}</p>
+                <p className="text-sm text-muted-foreground mt-2 max-w-md">{COMPANY_INFO.address}</p>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Tel: {COMPANY_INFO.phone}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Fax: {COMPANY_INFO.fax}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  E-mail: {COMPANY_INFO.email}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Website: {COMPANY_INFO.website}
+                </p>
+              </div>
+              <div className="text-right">
+                <div className="text-lg font-bold text-foreground tracking-wide">QUOTATION</div>
+                <div className="mt-2 text-sm">
+                  <span className="text-muted-foreground">Quotation No. </span>
+                  <span className="font-semibold text-foreground">{quote.quote_number}</span>
+                </div>
+                <div className="text-sm mt-1">
+                  <span className="text-muted-foreground">VAT Reg: </span>
+                  <span className="text-foreground">{COMPANY_INFO.vatRegistration}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Customer Section */}
+          <div className="p-8 py-5 border-b border-border">
+            <h2 className="text-sm font-bold text-foreground mb-3 uppercase tracking-wider">Customer</h2>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-1.5 text-sm">
+              <div className="flex">
+                <span className="text-muted-foreground w-20 shrink-0">Name:</span>
+                <span className="font-medium text-foreground uppercase">{quote.client_name}</span>
+              </div>
+              <div className="flex">
+                <span className="text-muted-foreground w-20 shrink-0">Date:</span>
+                <span className="text-foreground">
+                  {new Date(quote.created_at).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </span>
+              </div>
+              <div className="flex">
+                <span className="text-muted-foreground w-20 shrink-0">Address:</span>
+                <span className="text-foreground uppercase">{quote.client_address || "—"}</span>
+              </div>
+              <div className="flex">
+                <span className="text-muted-foreground w-20 shrink-0">Po No.:</span>
+                <span className="text-foreground">—</span>
+              </div>
+              <div className="flex">
+                <span className="text-muted-foreground w-20 shrink-0">Phone:</span>
+                <span className="text-foreground">{quote.client_phone || "—"}</span>
+              </div>
+              <div className="flex">
+                <span className="text-muted-foreground w-20 shrink-0">Re:</span>
+                <span className="text-foreground">{quote.notes || "—"}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Items Table */}
+          <div className="p-8 py-5">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b-2 border-foreground/20">
+                  <th className="text-left pb-2 pr-4 font-bold text-foreground w-24">Qty</th>
+                  <th className="text-left pb-2 pr-4 font-bold text-foreground">Description</th>
+                  <th className="text-right pb-2 pr-4 font-bold text-foreground w-28">Unit Price</th>
+                  <th className="text-right pb-2 font-bold text-foreground w-28">TOTAL</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {items.map((item, idx) => {
+                  const lineTotal = item.quantity * item.unit_price + item.labour_cost;
+                  // Build description with dimensions if available
+                  let desc = item.description || item.service_type;
+                  if (item.location) {
+                    desc = `${item.location} — ${desc}`;
+                  }
+                  const dims = [item.width, item.height, item.return_thickness]
+                    .filter((v) => v && v > 0);
+                  if (dims.length > 0) {
+                    desc += ` (${dims.join(" × ")})`;
+                  }
+                  if (item.fabric && item.fabric !== "TBD - To Be Confirmed") {
+                    desc += ` — ${item.fabric}`;
+                  }
 
-        {/* Totals */}
-        <div className="bg-card border border-border rounded-lg p-6">
-          <div className="space-y-2 max-w-xs ml-auto text-sm">
-            <div className="flex justify-between text-muted-foreground">
-              <span>Materials:</span><span>${materialsSubtotal.toFixed(2)}</span>
+                  return (
+                    <tr key={item.id} className="border-b border-border/40">
+                      <td className="py-2.5 pr-4 text-foreground align-top">
+                        {item.quantity > 0 ? item.quantity : ""}
+                      </td>
+                      <td className="py-2.5 pr-4 text-foreground align-top uppercase">{desc}</td>
+                      <td className="py-2.5 pr-4 text-right text-foreground align-top">
+                        {item.unit_price > 0 ? `$ ${item.unit_price.toFixed(2)}` : ""}
+                      </td>
+                      <td className="py-2.5 text-right text-foreground font-medium align-top">
+                        $ {lineTotal.toFixed(2)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Payment Terms */}
+          <div className="px-8 py-4 border-t border-border/40">
+            <p className="text-xs text-muted-foreground font-medium">{COMPANY_INFO.depositTerms}</p>
+            <div className="text-xs text-muted-foreground mt-2 space-y-0.5">
+              <p>{COMPANY_INFO.bankDetails.bank}</p>
+              <p>{COMPANY_INFO.bankDetails.branch}. ACCOUNT NO: {COMPANY_INFO.bankDetails.accountNo}</p>
+              <p>IN NAME OF: {COMPANY_INFO.bankDetails.accountName}. TRANSIT NO {COMPANY_INFO.bankDetails.transitNo}</p>
+              <p>SWIFT CODE: {COMPANY_INFO.bankDetails.swiftCode} (FOR INTERNATIONAL BANK TRANSFERS)</p>
             </div>
-            <div className="flex justify-between text-muted-foreground">
-              <span>Labour:</span><span>${labourTotal.toFixed(2)}</span>
+          </div>
+
+          {/* Totals */}
+          <div className="px-8 py-5 border-t border-border">
+            <div className="flex justify-end">
+              <div className="w-64 space-y-1.5 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Subtotal:</span>
+                  <span className="text-foreground font-medium">$ {subtotal.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">17.5% VAT:</span>
+                  <span className="text-foreground font-medium">$ {vat.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between border-t-2 border-foreground/30 pt-2 mt-2">
+                  <span className="text-foreground font-bold text-base">TOTAL:</span>
+                  <span className="text-foreground font-bold text-base">$ {grandTotal.toFixed(2)}</span>
+                </div>
+              </div>
             </div>
-            <div className="flex justify-between text-muted-foreground border-t border-border pt-2">
-              <span>Subtotal:</span><span>${subtotal.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between text-muted-foreground">
-              <span>VAT (17.5%):</span><span>${vat.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between text-foreground font-bold text-lg border-t border-border pt-2">
-              <span>Grand Total:</span><span>${grandTotal.toFixed(2)}</span>
-            </div>
+          </div>
+
+          {/* Tagline */}
+          <div className="px-8 py-4 border-t border-border text-center">
+            <p className="text-xs text-muted-foreground italic">{COMPANY_INFO.tagline}</p>
           </div>
         </div>
       </div>
