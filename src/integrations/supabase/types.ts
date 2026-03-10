@@ -41,12 +41,113 @@ export type Database = {
         }
         Relationships: []
       }
+      quote_items: {
+        Row: {
+          description: string | null
+          fabric: string | null
+          height: number | null
+          id: string
+          labour_cost: number
+          location: string | null
+          notes: string | null
+          quantity: number
+          quote_id: string
+          return_thickness: number | null
+          service_type: string
+          sort_order: number
+          unit_price: number
+          width: number | null
+        }
+        Insert: {
+          description?: string | null
+          fabric?: string | null
+          height?: number | null
+          id?: string
+          labour_cost?: number
+          location?: string | null
+          notes?: string | null
+          quantity?: number
+          quote_id: string
+          return_thickness?: number | null
+          service_type: string
+          sort_order?: number
+          unit_price?: number
+          width?: number | null
+        }
+        Update: {
+          description?: string | null
+          fabric?: string | null
+          height?: number | null
+          id?: string
+          labour_cost?: number
+          location?: string | null
+          notes?: string | null
+          quantity?: number
+          quote_id?: string
+          return_thickness?: number | null
+          service_type?: string
+          sort_order?: number
+          unit_price?: number
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quote_items_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quotes: {
+        Row: {
+          client_address: string | null
+          client_email: string | null
+          client_name: string
+          client_phone: string | null
+          created_at: string
+          id: string
+          notes: string | null
+          quote_number: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          client_address?: string | null
+          client_email?: string | null
+          client_name: string
+          client_phone?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          quote_number: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          client_address?: string | null
+          client_email?: string | null
+          client_name?: string
+          client_phone?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          quote_number?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      generate_quote_number: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never
