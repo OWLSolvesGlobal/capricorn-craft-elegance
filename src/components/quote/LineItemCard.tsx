@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Trash2, ImagePlus, X, Loader2 } from "lucide-react";
 import { SERVICE_TYPES, FABRIC_OPTIONS, SERVICE_SUB_OPTIONS } from "@/lib/constants";
+import { PRICE_LIST, HARDWARE_PRICES, PriceEntry } from "@/lib/priceList";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface LineItem {
