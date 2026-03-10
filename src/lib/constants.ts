@@ -26,7 +26,7 @@ export const SERVICE_SUB_OPTIONS: Record<string, {
     {
       label: "Curtain Style",
       key: "curtain_style",
-      options: ["Pinch Pleat", "Double Pleat", "Pencil Pleat", "Eyelet / Grommet", "Wave / S-Fold", "Tab Top", "Rod Pocket", "Goblet Pleat"],
+      options: ["Triple Pleat", "Pinch Pleat", "Eyelet / Grommet", "Wave / S-Fold", "Rod Pocket"],
     },
     {
       label: "Lining",
