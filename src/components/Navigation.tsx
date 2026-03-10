@@ -123,6 +123,13 @@ const Navigation = () => {
               >
                 Contact Us
               </Button>
+              <Button
+                onClick={() => window.location.href = "/quotes"}
+                variant="outline"
+                className="w-full"
+              >
+                Staff Quotes
+              </Button>
             </div>
           </div>
         )}
