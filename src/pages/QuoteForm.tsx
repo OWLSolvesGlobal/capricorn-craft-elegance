@@ -6,41 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { SERVICE_TYPES, FABRIC_OPTIONS, VAT_RATE } from "@/lib/constants";
+import { VAT_RATE } from "@/lib/constants";
 import { generateQuoteExcel } from "@/lib/excelExport";
-import { Plus, Trash2, ArrowLeft, Download, Save } from "lucide-react";
-
-interface LineItem {
-  id: string;
-  service_type: string;
-  description: string;
-  location: string;
-  width: number;
-  height: number;
-  return_thickness: number;
-  fabric: string;
-  quantity: number;
-  unit_price: number;
-  labour_cost: number;
-  notes: string;
-}
-
-const emptyItem = (): LineItem => ({
-  id: crypto.randomUUID(),
-  service_type: "",
-  description: "",
-  location: "",
-  width: 0,
-  height: 0,
-  return_thickness: 0,
-  fabric: "TBD - To Be Confirmed",
-  quantity: 1,
-  unit_price: 0,
-  labour_cost: 0,
-  notes: "",
-});
+import { Plus, ArrowLeft, Download, Save } from "lucide-react";
+import LineItemCard, { LineItem, emptyItem } from "@/components/quote/LineItemCard";
 
 const QuoteForm = () => {
   const { user } = useAuth();
@@ -55,7 +25,7 @@ const QuoteForm = () => {
   const [items, setItems] = useState<LineItem[]>([emptyItem()]);
   const [saving, setSaving] = useState(false);
 
-  const updateItem = (id: string, field: keyof LineItem, value: string | number) => {
+  const updateItem = (id: string, field: keyof LineItem, value: any) => {
     setItems((prev) =>
       prev.map((item) => (item.id === id ? { ...item, [field]: value } : item))
     );
@@ -89,12 +59,10 @@ const QuoteForm = () => {
     setSaving(true);
 
     try {
-      // Generate quote number via DB function
       const { data: qnData, error: qnError } = await supabase.rpc("generate_quote_number");
       if (qnError) throw qnError;
       const quoteNumber = qnData as string;
 
-      // Insert quote
       const { data: quoteData, error: quoteError } = await supabase
         .from("quotes")
         .insert({
@@ -112,22 +80,27 @@ const QuoteForm = () => {
 
       if (quoteError) throw quoteError;
 
-      // Insert items
-      const itemsToInsert = items.map((item, index) => ({
-        quote_id: quoteData.id,
-        service_type: item.service_type,
-        description: item.description,
-        location: item.location,
-        width: item.width,
-        height: item.height,
-        return_thickness: item.return_thickness,
-        fabric: item.fabric,
-        quantity: item.quantity,
-        unit_price: item.unit_price,
-        labour_cost: item.labour_cost,
-        notes: item.notes,
-        sort_order: index,
-      }));
+      // Build description with sub-options baked in
+      const itemsToInsert = items.map((item, index) => {
+        const subOptStr = Object.values(item.sub_options).filter(Boolean).join(" | ");
+        const fullDescription = [item.description, subOptStr].filter(Boolean).join(" — ");
+
+        return {
+          quote_id: quoteData.id,
+          service_type: item.service_type,
+          description: fullDescription,
+          location: item.location,
+          width: item.width,
+          height: item.height,
+          return_thickness: item.return_thickness,
+          fabric: item.fabric,
+          quantity: item.quantity,
+          unit_price: item.unit_price,
+          labour_cost: item.labour_cost,
+          notes: item.notes,
+          sort_order: index,
+        };
+      });
 
       const { error: itemsError } = await supabase.from("quote_items").insert(itemsToInsert);
       if (itemsError) throw itemsError;
@@ -143,7 +116,7 @@ const QuoteForm = () => {
           client_address: clientAddress,
           notes,
           created_at: quoteData.created_at,
-          items,
+          items: itemsToInsert,
         });
       }
 
@@ -214,89 +187,14 @@ const QuoteForm = () => {
 
           <div className="space-y-6">
             {items.map((item, index) => (
-              <div key={item.id} className="border border-border rounded-lg p-4 relative">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-medium text-muted-foreground">Item {index + 1}</span>
-                  {items.length > 1 && (
-                    <Button variant="ghost" size="icon" onClick={() => removeItem(item.id)} className="h-8 w-8 text-destructive">
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="space-y-2">
-                    <Label>Service Type *</Label>
-                    <Select value={item.service_type} onValueChange={(v) => updateItem(item.id, "service_type", v)}>
-                      <SelectTrigger><SelectValue placeholder="Select service" /></SelectTrigger>
-                      <SelectContent>
-                        {SERVICE_TYPES.map((s) => (
-                          <SelectItem key={s} value={s}>{s}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Description</Label>
-                    <Input value={item.description} onChange={(e) => updateItem(item.id, "description", e.target.value)} placeholder="e.g. Double pleat curtain" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Location</Label>
-                    <Input value={item.location} onChange={(e) => updateItem(item.id, "location", e.target.value)} placeholder="e.g. Master bedroom window" />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mt-4">
-                  <div className="space-y-2">
-                    <Label>Width</Label>
-                    <Input type="number" min={0} step={0.1} value={item.width || ""} onChange={(e) => updateItem(item.id, "width", parseFloat(e.target.value) || 0)} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Height</Label>
-                    <Input type="number" min={0} step={0.1} value={item.height || ""} onChange={(e) => updateItem(item.id, "height", parseFloat(e.target.value) || 0)} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Return / T</Label>
-                    <Input type="number" min={0} step={0.1} value={item.return_thickness || ""} onChange={(e) => updateItem(item.id, "return_thickness", parseFloat(e.target.value) || 0)} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Fabric</Label>
-                    <Select value={item.fabric} onValueChange={(v) => updateItem(item.id, "fabric", v)}>
-                      <SelectTrigger><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        {FABRIC_OPTIONS.map((f) => (
-                          <SelectItem key={f} value={f}>{f}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Qty</Label>
-                    <Input type="number" min={1} value={item.quantity} onChange={(e) => updateItem(item.id, "quantity", parseInt(e.target.value) || 1)} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Line Total</Label>
-                    <div className="h-10 flex items-center text-sm font-medium text-foreground">
-                      ${getLineTotal(item).toFixed(2)}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-                  <div className="space-y-2">
-                    <Label>Unit Price ($)</Label>
-                    <Input type="number" min={0} step={0.01} value={item.unit_price || ""} onChange={(e) => updateItem(item.id, "unit_price", parseFloat(e.target.value) || 0)} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Labour Cost ($)</Label>
-                    <Input type="number" min={0} step={0.01} value={item.labour_cost || ""} onChange={(e) => updateItem(item.id, "labour_cost", parseFloat(e.target.value) || 0)} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Item Notes</Label>
-                    <Input value={item.notes} onChange={(e) => updateItem(item.id, "notes", e.target.value)} placeholder="Special instructions..." />
-                  </div>
-                </div>
-              </div>
+              <LineItemCard
+                key={item.id}
+                item={item}
+                index={index}
+                canRemove={items.length > 1}
+                onUpdate={updateItem}
+                onRemove={removeItem}
+              />
             ))}
           </div>
         </div>
