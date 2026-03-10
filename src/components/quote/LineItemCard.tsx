@@ -255,6 +255,7 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
         <div className="space-y-2">
           <Label>Unit Price ($)</Label>
           <Input type="number" min={0} step={0.01} value={item.unit_price || ""} onChange={(e) => onUpdate(item.id, "unit_price", parseFloat(e.target.value) || 0)} />
+        </div>
         <div className="space-y-2">
           <Label>Labour Cost ($)</Label>
           <Input type="number" min={0} step={0.01} value={item.labour_cost || ""} onChange={(e) => onUpdate(item.id, "labour_cost", parseFloat(e.target.value) || 0)} />
