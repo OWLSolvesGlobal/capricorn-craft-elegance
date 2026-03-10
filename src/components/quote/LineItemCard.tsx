@@ -1,9 +1,11 @@
+import { useRef, useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { Trash2 } from "lucide-react";
+import { Trash2, ImagePlus, X, Loader2 } from "lucide-react";
 import { SERVICE_TYPES, FABRIC_OPTIONS, SERVICE_SUB_OPTIONS } from "@/lib/constants";
+import { supabase } from "@/integrations/supabase/client";
 
 export interface LineItem {
   id: string;
@@ -19,6 +21,7 @@ export interface LineItem {
   labour_cost: number;
   notes: string;
   sub_options: Record<string, string>;
+  image_url: string;
 }
 
 export const emptyItem = (): LineItem => ({
@@ -35,6 +38,7 @@ export const emptyItem = (): LineItem => ({
   labour_cost: 0,
   notes: "",
   sub_options: {},
+  image_url: "",
 });
 
 interface LineItemCardProps {
@@ -63,15 +67,48 @@ const needsDimensions = (serviceType: string) =>
 export default function LineItemCard({ item, index, canRemove, onUpdate, onRemove }: LineItemCardProps) {
   const subOptions = SERVICE_SUB_OPTIONS[item.service_type] || [];
   const itemSubOptions = item.sub_options ?? {};
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
 
   const updateSubOption = (key: string, value: string) => {
     onUpdate(item.id, "sub_options", { ...itemSubOptions, [key]: value });
   };
 
   const handleServiceChange = (value: string) => {
-    // Reset sub_options when service type changes
     onUpdate(item.id, "service_type", value);
     onUpdate(item.id, "sub_options", {});
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    try {
+      const ext = file.name.split(".").pop();
+      const filePath = `${item.id}-${Date.now()}.${ext}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from("quote-images")
+        .upload(filePath, file, { upsert: true });
+
+      if (uploadError) throw uploadError;
+
+      const { data: { publicUrl } } = supabase.storage
+        .from("quote-images")
+        .getPublicUrl(filePath);
+
+      onUpdate(item.id, "image_url", publicUrl);
+    } catch (err: any) {
+      console.error("Upload failed:", err.message);
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
+
+  const removeImage = () => {
+    onUpdate(item.id, "image_url", "");
   };
 
   return (
@@ -133,7 +170,7 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
         </div>
       )}
 
-      {/* Row 3: Measurements (conditional) + Fabric + Qty + Total */}
+      {/* Row 3: Measurements (conditional) + Fabric + Qty */}
       <div className={`grid grid-cols-2 ${needsDimensions(item.service_type) ? "md:grid-cols-6" : "md:grid-cols-4"} gap-4 mt-4`}>
         {needsDimensions(item.service_type) && (
           <>
@@ -164,8 +201,8 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
         </div>
       </div>
 
-      {/* Row 4: Pricing */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
+      {/* Row 4: Pricing + Image */}
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-4">
         <div className="space-y-2">
           <Label>Unit Price ($)</Label>
           <Input type="number" min={0} step={0.01} value={item.unit_price || ""} onChange={(e) => onUpdate(item.id, "unit_price", parseFloat(e.target.value) || 0)} />
@@ -177,6 +214,29 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
         <div className="space-y-2">
           <Label>Item Notes</Label>
           <Input value={item.notes} onChange={(e) => onUpdate(item.id, "notes", e.target.value)} placeholder="Special instructions..." />
+        </div>
+        <div className="space-y-2">
+          <Label>Image</Label>
+          <input type="file" accept="image/*" ref={fileInputRef} className="hidden" onChange={handleImageUpload} />
+          {item.image_url ? (
+            <div className="relative h-10 flex items-center gap-2">
+              <img src={item.image_url} alt="Item" className="h-10 w-10 rounded object-cover border border-border" />
+              <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={removeImage}>
+                <X className="h-3 w-3" />
+              </Button>
+            </div>
+          ) : (
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full h-10"
+              disabled={uploading}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              {uploading ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <ImagePlus className="h-4 w-4 mr-1" />}
+              {uploading ? "Uploading..." : "Add Photo"}
+            </Button>
+          )}
         </div>
         <div className="space-y-2">
           <Label>Line Total</Label>
