@@ -99,6 +99,7 @@ const QuoteForm = () => {
           labour_cost: item.labour_cost,
           notes: item.notes,
           sort_order: index,
+          image_url: item.image_url || null,
         };
       });
 

@@ -47,6 +47,7 @@ export type Database = {
           fabric: string | null
           height: number | null
           id: string
+          image_url: string | null
           labour_cost: number
           location: string | null
           notes: string | null
@@ -63,6 +64,7 @@ export type Database = {
           fabric?: string | null
           height?: number | null
           id?: string
+          image_url?: string | null
           labour_cost?: number
           location?: string | null
           notes?: string | null
@@ -79,6 +81,7 @@ export type Database = {
           fabric?: string | null
           height?: number | null
           id?: string
+          image_url?: string | null
           labour_cost?: number
           location?: string | null
           notes?: string | null

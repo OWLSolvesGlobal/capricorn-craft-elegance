@@ -184,7 +184,16 @@ const QuoteView = () => {
                       <td className="py-2.5 pr-4 text-foreground align-top">
                         {item.quantity > 0 ? item.quantity : ""}
                       </td>
-                      <td className="py-2.5 pr-4 text-foreground align-top uppercase">{desc}</td>
+                      <td className="py-2.5 pr-4 text-foreground align-top">
+                        <span className="uppercase">{desc}</span>
+                        {item.image_url && (
+                          <img
+                            src={item.image_url}
+                            alt={desc}
+                            className="mt-2 max-w-[200px] max-h-[150px] rounded border border-border object-contain print:max-w-[160px] print:max-h-[120px]"
+                          />
+                        )}
+                      </td>
                       <td className="py-2.5 pr-4 text-right text-foreground align-top">
                         {item.unit_price > 0 ? `$ ${item.unit_price.toFixed(2)}` : ""}
                       </td>
