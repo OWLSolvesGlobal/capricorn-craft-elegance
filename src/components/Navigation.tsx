@@ -71,6 +71,12 @@ const Navigation = () => {
             >
               Contact Us
             </Button>
+            <Button
+              onClick={() => window.location.href = "/quotes"}
+              variant="outline"
+            >
+              Staff Quotes
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -116,6 +122,13 @@ const Navigation = () => {
                 className="bg-primary hover:bg-primary/90 w-full"
               >
                 Contact Us
+              </Button>
+              <Button
+                onClick={() => window.location.href = "/quotes"}
+                variant="outline"
+                className="w-full"
+              >
+                Staff Quotes
               </Button>
             </div>
           </div>
