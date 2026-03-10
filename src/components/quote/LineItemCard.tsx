@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Trash2, ImagePlus, X, Loader2 } from "lucide-react";
 import { SERVICE_TYPES, FABRIC_OPTIONS, SERVICE_SUB_OPTIONS } from "@/lib/constants";
-import { PRICE_LIST, HARDWARE_PRICES, PriceEntry } from "@/lib/priceList";
+import { PRICE_LIST, HARDWARE_PRICES, getFilteredPrices, deduplicatePrices } from "@/lib/priceList";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface LineItem {
@@ -52,7 +52,6 @@ interface LineItemCardProps {
 
 const getLineTotal = (item: LineItem) => item.quantity * item.unit_price + item.labour_cost;
 
-// Which service types need dimensions
 const NEEDS_DIMENSIONS = [
   "Curtains & Drapery",
   "Blinds & Shades",
@@ -71,12 +70,14 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
 
-  // Price suggestions for the selected service type
-  const servicePrices = PRICE_LIST[item.service_type] || [];
+  // Context-aware price filtering
+  const allServicePrices = PRICE_LIST[item.service_type] || [];
   const showHardware = ["Curtains & Drapery", "Blinds & Shades"].includes(item.service_type);
-  const availablePrices: PriceEntry[] = showHardware
-    ? [...servicePrices, ...HARDWARE_PRICES]
-    : servicePrices;
+  
+  const filteredServicePrices = deduplicatePrices(getFilteredPrices(allServicePrices, itemSubOptions));
+  const filteredHardware = showHardware
+    ? deduplicatePrices(getFilteredPrices(HARDWARE_PRICES, itemSubOptions))
+    : [];
 
   const updateSubOption = (key: string, value: string) => {
     onUpdate(item.id, "sub_options", { ...itemSubOptions, [key]: value });
@@ -90,22 +91,17 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
     setUploading(true);
     try {
       const ext = file.name.split(".").pop();
       const filePath = `${item.id}-${Date.now()}.${ext}`;
-
       const { error: uploadError } = await supabase.storage
         .from("quote-images")
         .upload(filePath, file, { upsert: true });
-
       if (uploadError) throw uploadError;
-
       const { data: { publicUrl } } = supabase.storage
         .from("quote-images")
         .getPublicUrl(filePath);
-
       onUpdate(item.id, "image_url", publicUrl);
     } catch (err: any) {
       console.error("Upload failed:", err.message);
@@ -115,9 +111,9 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
     }
   };
 
-  const removeImage = () => {
-    onUpdate(item.id, "image_url", "");
-  };
+  const removeImage = () => onUpdate(item.id, "image_url", "");
+
+  const hasQuickPrices = filteredServicePrices.length > 0 || filteredHardware.length > 0;
 
   return (
     <div className="border border-border rounded-lg p-4">
@@ -154,7 +150,7 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
         </div>
       </div>
 
-      {/* Row 2: Dynamic sub-options based on service type */}
+      {/* Row 2: Dynamic sub-options */}
       {subOptions.length > 0 && (
         <div className={`grid grid-cols-1 md:grid-cols-${Math.min(subOptions.length, 4)} gap-4 mt-4`}>
           {subOptions.map((opt) => (
@@ -178,7 +174,7 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
         </div>
       )}
 
-      {/* Row 3: Measurements (conditional) + Fabric + Qty */}
+      {/* Row 3: Measurements + Fabric + Qty */}
       <div className={`grid grid-cols-2 ${needsDimensions(item.service_type) ? "md:grid-cols-6" : "md:grid-cols-4"} gap-4 mt-4`}>
         {needsDimensions(item.service_type) && (
           <>
@@ -209,15 +205,16 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
         </div>
       </div>
 
-      {/* Row 4: Price Suggestion + Pricing + Image */}
+      {/* Row 4: Quick Price + Pricing + Image */}
       <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mt-4">
-        {availablePrices.length > 0 && (
+        {hasQuickPrices && (
           <div className="space-y-2">
             <Label>Quick Price</Label>
             <Select
               value=""
               onValueChange={(v) => {
-                const entry = availablePrices.find((p) => p.label === v);
+                const allEntries = [...filteredServicePrices, ...filteredHardware];
+                const entry = allEntries.find((p) => p.label === v);
                 if (entry) {
                   onUpdate(item.id, "unit_price", entry.price);
                   if (!item.description) {
@@ -233,16 +230,16 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
                 <SelectValue placeholder="Select item…" />
               </SelectTrigger>
               <SelectContent>
-                {servicePrices.length > 0 && servicePrices.map((p) => (
-                  <SelectItem key={p.label} value={p.label}>
+                {filteredServicePrices.map((p) => (
+                  <SelectItem key={`svc-${p.label}`} value={p.label}>
                     {p.label} — ${p.price.toFixed(2)} / {p.unit}
                   </SelectItem>
                 ))}
-                {showHardware && (
+                {filteredHardware.length > 0 && (
                   <>
                     <SelectItem value="__divider" disabled>── Hardware & Materials ──</SelectItem>
-                    {HARDWARE_PRICES.map((p) => (
-                      <SelectItem key={p.label} value={p.label}>
+                    {filteredHardware.map((p) => (
+                      <SelectItem key={`hw-${p.label}`} value={p.label}>
                         {p.label} — ${p.price.toFixed(2)} / {p.unit}
                       </SelectItem>
                     ))}
