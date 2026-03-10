@@ -209,12 +209,52 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
         </div>
       </div>
 
-      {/* Row 4: Pricing + Image */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-4">
+      {/* Row 4: Price Suggestion + Pricing + Image */}
+      <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mt-4">
+        {availablePrices.length > 0 && (
+          <div className="space-y-2">
+            <Label>Quick Price</Label>
+            <Select
+              value=""
+              onValueChange={(v) => {
+                const entry = availablePrices.find((p) => p.label === v);
+                if (entry) {
+                  onUpdate(item.id, "unit_price", entry.price);
+                  if (!item.description) {
+                    onUpdate(item.id, "description", entry.label);
+                  }
+                  if (entry.fabricEstimate && !item.notes) {
+                    onUpdate(item.id, "notes", `Est. fabric: ${entry.fabricEstimate}`);
+                  }
+                }
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select item…" />
+              </SelectTrigger>
+              <SelectContent>
+                {servicePrices.length > 0 && servicePrices.map((p) => (
+                  <SelectItem key={p.label} value={p.label}>
+                    {p.label} — ${p.price.toFixed(2)} / {p.unit}
+                  </SelectItem>
+                ))}
+                {showHardware && (
+                  <>
+                    <SelectItem value="__divider" disabled>── Hardware & Materials ──</SelectItem>
+                    {HARDWARE_PRICES.map((p) => (
+                      <SelectItem key={p.label} value={p.label}>
+                        {p.label} — ${p.price.toFixed(2)} / {p.unit}
+                      </SelectItem>
+                    ))}
+                  </>
+                )}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
         <div className="space-y-2">
           <Label>Unit Price ($)</Label>
           <Input type="number" min={0} step={0.01} value={item.unit_price || ""} onChange={(e) => onUpdate(item.id, "unit_price", parseFloat(e.target.value) || 0)} />
-        </div>
         <div className="space-y-2">
           <Label>Labour Cost ($)</Label>
           <Input type="number" min={0} step={0.01} value={item.labour_cost || ""} onChange={(e) => onUpdate(item.id, "labour_cost", parseFloat(e.target.value) || 0)} />
