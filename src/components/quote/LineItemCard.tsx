@@ -62,9 +62,10 @@ const needsDimensions = (serviceType: string) =>
 
 export default function LineItemCard({ item, index, canRemove, onUpdate, onRemove }: LineItemCardProps) {
   const subOptions = SERVICE_SUB_OPTIONS[item.service_type] || [];
+  const itemSubOptions = item.sub_options ?? {};
 
   const updateSubOption = (key: string, value: string) => {
-    onUpdate(item.id, "sub_options", { ...item.sub_options, [key]: value });
+    onUpdate(item.id, "sub_options", { ...itemSubOptions, [key]: value });
   };
 
   const handleServiceChange = (value: string) => {
@@ -115,7 +116,7 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
             <div key={opt.key} className="space-y-2">
               <Label>{opt.label}</Label>
               <Select
-                value={item.sub_options[opt.key] || ""}
+                value={itemSubOptions[opt.key] || ""}
                 onValueChange={(v) => updateSubOption(opt.key, v)}
               >
                 <SelectTrigger>
