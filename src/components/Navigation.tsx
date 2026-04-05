@@ -72,10 +72,10 @@ const Navigation = () => {
               Contact Us
             </Button>
             <Button
-              onClick={() => window.location.href = "/quotes"}
+              onClick={() => window.location.href = "/login"}
               variant="outline"
             >
-              Staff Quotes
+              Login
             </Button>
           </div>
 
@@ -124,11 +124,11 @@ const Navigation = () => {
                 Contact Us
               </Button>
               <Button
-                onClick={() => window.location.href = "/quotes"}
+                onClick={() => window.location.href = "/login"}
                 variant="outline"
                 className="w-full"
               >
-                Staff Quotes
+                Login
               </Button>
             </div>
           </div>
