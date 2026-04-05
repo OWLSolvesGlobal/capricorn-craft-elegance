@@ -21,6 +21,9 @@ const Footer = () => {
             </div>
             <p className="text-sm text-muted-foreground italic mb-2">Excellence, Perfected.</p>
             <p className="text-xs text-muted-foreground">
+              Bldg. 12 Wildey Industrial Park, Wildey, St. Michael, Barbados
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
               Master craftsmanship in luxury soft furnishings since 1988
             </p>
           </div>
