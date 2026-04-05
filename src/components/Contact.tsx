@@ -96,7 +96,7 @@ const Contact = () => {
                   <div>
                     <p className="font-medium">Location</p>
                     <a
-                      href="https://www.google.com/maps/search/Capricorn+Drapery+Wildey+Barbados"
+                      href="https://www.google.com/maps/place/Capricorn+Drapery/@13.0936896,-59.5883481,17z"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-muted-foreground hover:text-primary transition-colors underline-offset-4 hover:underline"
@@ -133,7 +133,7 @@ const Contact = () => {
 
             <div className="rounded-lg overflow-hidden border h-48">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3853.5!2d-59.5986!3d13.1132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c43f5db60a91b1d%3A0x4e5b0c3e8e0b4a0!2sWildey%20Industrial%20Park%2C%20Wildey%2C%20Barbados!5e0!3m2!1sen!2s!4v1700000000000"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1926.7!2d-59.5883481!3d13.0936896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c43f7f748b07887%3A0x1372ca078b40d057!2sCapricorn%20Drapery!5e0!3m2!1sen!2s!4v1700000000000"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
