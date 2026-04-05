@@ -31,11 +31,30 @@ const Contact = () => {
 
     setIsSubmitting(true);
     try {
-      const { data, error } = await supabase.functions.invoke("send-contact-email", {
-        body: formData,
+      // Send via Web3Forms for email notification
+      const web3Response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: "f2c7fe57-3d23-4957-a2db-10558b3f0e33",
+          name: formData.name,
+          email: formData.email,
+          subject: `New Enquiry from ${formData.name}${formData.projectType ? ` – ${formData.projectType}` : ""}`,
+          message: formData.message,
+          project_type: formData.projectType,
+          from_name: "Capricorn Drapery Website",
+        }),
       });
 
-      if (error) throw error;
+      if (!web3Response.ok) throw new Error("Web3Forms submission failed");
+
+      // Also save to database for record keeping
+      await supabase.from("contact_submissions").insert({
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+        project_type: formData.projectType || null,
+      });
 
       toast({
         title: "Message Sent!",
