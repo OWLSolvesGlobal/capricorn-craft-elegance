@@ -95,7 +95,7 @@ const Contact = () => {
                   <MapPin className="w-6 h-6 text-primary mt-1" />
                   <div>
                     <p className="font-medium">Location</p>
-                    <p className="text-muted-foreground">Barbados</p>
+                    <p className="text-muted-foreground">Bldg. 12 Wildey Industrial Park, Wildey, St. Michael, Barbados</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
