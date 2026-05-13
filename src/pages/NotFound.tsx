@@ -15,10 +15,10 @@ const NotFound = () => {
         <title>Page Not Found — Capricorn Drapery</title>
         <meta name="description" content="The page you're looking for doesn't exist. Return to Capricorn Drapery's homepage to explore our luxury drapery services." />
         <meta name="robots" content="noindex, follow" />
-        <link rel="canonical" href="https://capricorndrapery.com/" />
+        <link rel="canonical" href={`https://capricorndrapery.com${location.pathname}`} />
         <meta property="og:title" content="Page Not Found — Capricorn Drapery" />
         <meta property="og:description" content="The page you're looking for doesn't exist." />
-        <meta property="og:url" content="https://capricorndrapery.com/" />
+        <meta property="og:url" content={`https://capricorndrapery.com${location.pathname}`} />
         <meta property="og:type" content="website" />
       </Helmet>
       <div className="text-center">
