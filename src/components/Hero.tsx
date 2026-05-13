@@ -11,15 +11,24 @@ const Hero = () => {
   };
 
   return (
-    <header id="hero" className="relative h-screen flex items-center justify-center overflow-hidden" role="banner">
+    <section
+      id="hero"
+      aria-labelledby="hero-heading"
+      className="relative h-screen flex items-center justify-center overflow-hidden"
+    >
       {/* Background Image */}
-      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroImage})` }}>
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroImage})` }}
+        role="presentation"
+        aria-hidden="true"
+      >
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60" />
       </div>
 
       {/* Content */}
       <div className="relative z-10 text-center px-5 max-w-5xl mx-auto">
-        <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 animate-fade-up">
+        <h1 id="hero-heading" className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 animate-fade-up">
           Luxury Curtains, Blinds & Drapery across Barbados
         </h1>
         <p
@@ -47,12 +56,12 @@ const Hero = () => {
       {/* Scroll Indicator */}
       <button
         onClick={() => scrollToSection("about")}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/80 hover:text-white transition-colors animate-bounce"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white hover:text-white transition-colors animate-bounce rounded-full p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
         aria-label="Scroll to next section"
       >
         <ChevronDown size={32} />
       </button>
-    </header>
+    </section>
   );
 };
 
