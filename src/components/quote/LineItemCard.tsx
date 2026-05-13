@@ -121,7 +121,7 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
       <div className="flex items-center justify-between mb-3">
         <span className="text-sm font-medium text-muted-foreground">Item {index + 1}</span>
         {canRemove && (
-          <Button variant="ghost" size="icon" onClick={() => onRemove(item.id)} className="h-8 w-8 text-destructive">
+          <Button variant="ghost" size="icon" aria-label={`Remove item ${index + 1}`} onClick={() => onRemove(item.id)} className="h-8 w-8 text-destructive">
             <Trash2 className="h-4 w-4" />
           </Button>
         )}
@@ -266,8 +266,8 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
           <input type="file" accept="image/*" ref={fileInputRef} className="hidden" onChange={handleImageUpload} />
           {item.image_url ? (
             <div className="relative h-10 flex items-center gap-2">
-              <img src={item.image_url} alt="Item" className="h-10 w-10 rounded object-cover border border-border" />
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={removeImage}>
+              <img src={item.image_url} alt={`Preview of quotation item ${index + 1}`} className="h-10 w-10 rounded object-cover border border-border" />
+              <Button variant="ghost" size="icon" aria-label="Remove image" className="h-8 w-8 text-destructive" onClick={removeImage}>
                 <X className="h-3 w-3" />
               </Button>
             </div>

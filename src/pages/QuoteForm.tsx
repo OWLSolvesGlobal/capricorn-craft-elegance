@@ -135,7 +135,7 @@ const QuoteForm = () => {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon" onClick={() => navigate("/quotes")}>
+            <Button variant="ghost" size="icon" aria-label="Back to quotes" onClick={() => navigate("/quotes")}>
               <ArrowLeft className="h-5 w-5" />
             </Button>
             <h1 className="text-2xl font-display text-foreground">New Quote</h1>

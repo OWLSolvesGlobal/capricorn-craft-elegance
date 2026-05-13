@@ -114,7 +114,7 @@ const QuoteView = () => {
               </div>
               <div className="text-right space-y-2">
                 <p className="text-sm font-semibold text-foreground">Quotation No. {quote.quote_number}</p>
-                <p className="text-2xl font-bold text-foreground tracking-wide">QUOTATION</p>
+                <h1 className="text-2xl font-bold text-foreground tracking-wide">QUOTATION</h1>
               </div>
             </div>
           </div>

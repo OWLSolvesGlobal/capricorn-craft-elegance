@@ -48,6 +48,7 @@ const Hero = () => {
       <button
         onClick={() => scrollToSection("about")}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/80 hover:text-white transition-colors animate-bounce"
+        aria-label="Scroll to next section"
       >
         <ChevronDown size={32} />
       </button>
