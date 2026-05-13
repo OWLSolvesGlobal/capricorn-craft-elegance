@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /quotes
+Disallow: /quotes/
 
 Sitemap: https://capricorndrapery.com/sitemap.xml

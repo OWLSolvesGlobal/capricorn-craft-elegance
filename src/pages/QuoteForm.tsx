@@ -135,7 +135,7 @@ const QuoteForm = () => {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon" onClick={() => navigate("/quotes")}>
+            <Button variant="ghost" size="icon" aria-label="Back to quotes" onClick={() => navigate("/quotes")}>
               <ArrowLeft className="h-5 w-5" />
             </Button>
             <h1 className="text-2xl font-display text-foreground">New Quote</h1>
@@ -155,25 +155,25 @@ const QuoteForm = () => {
           <h2 className="text-lg font-display text-foreground mb-4">Client Details</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Client Name *</Label>
-              <Input value={clientName} onChange={(e) => setClientName(e.target.value)} placeholder="Full name" />
+              <Label htmlFor="client-name">Client Name *</Label>
+              <Input id="client-name" value={clientName} onChange={(e) => setClientName(e.target.value)} placeholder="Full name" />
             </div>
             <div className="space-y-2">
-              <Label>Email</Label>
-              <Input type="email" value={clientEmail} onChange={(e) => setClientEmail(e.target.value)} placeholder="email@example.com" />
+              <Label htmlFor="client-email">Email</Label>
+              <Input id="client-email" type="email" value={clientEmail} onChange={(e) => setClientEmail(e.target.value)} placeholder="email@example.com" />
             </div>
             <div className="space-y-2">
-              <Label>Phone</Label>
-              <Input value={clientPhone} onChange={(e) => setClientPhone(e.target.value)} placeholder="(246) 555-0000" />
+              <Label htmlFor="client-phone">Phone</Label>
+              <Input id="client-phone" value={clientPhone} onChange={(e) => setClientPhone(e.target.value)} placeholder="(246) 555-0000" />
             </div>
             <div className="space-y-2">
-              <Label>Address</Label>
-              <Input value={clientAddress} onChange={(e) => setClientAddress(e.target.value)} placeholder="Street address" />
+              <Label htmlFor="client-address">Address</Label>
+              <Input id="client-address" value={clientAddress} onChange={(e) => setClientAddress(e.target.value)} placeholder="Street address" />
             </div>
           </div>
           <div className="mt-4 space-y-2">
-            <Label>Notes</Label>
-            <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="General notes about this quote..." rows={2} />
+            <Label htmlFor="quote-notes">Notes</Label>
+            <Textarea id="quote-notes" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="General notes about this quote..." rows={2} />
           </div>
         </div>
 
