@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -11,6 +12,15 @@ import Footer from "@/components/Footer";
 const Index = () => {
   return (
     <div className="min-h-screen" itemScope itemType="https://schema.org/LocalBusiness">
+      <Helmet>
+        <title>Capricorn Drapery | Luxury Curtains & Blinds Barbados</title>
+        <meta name="description" content="Barbados' leading drapery company since 1988. Custom curtains, blinds, headboards & soft furnishings for 5-star hotels and homes." />
+        <link rel="canonical" href="https://capricorndrapery.com/" />
+        <meta property="og:title" content="Luxury Curtains, Blinds & Drapery | Capricorn Drapery Barbados" />
+        <meta property="og:description" content="Barbados' premier drapery company. Custom luxury curtains, blinds, headboards & soft furnishings for 5-star hotels and residences since 1988." />
+        <meta property="og:url" content="https://capricorndrapery.com/" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <meta itemProp="name" content="Capricorn Drapery" />
       <meta itemProp="telephone" content="+1-246-426-1558" />
       <meta itemProp="email" content="info@capricorndrapery.com" />
