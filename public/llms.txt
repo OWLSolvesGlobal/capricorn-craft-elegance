@@ -1,0 +1,11 @@
+# Capricorn Drapery
+
+> Barbados' leading luxury drapery and soft furnishings company since 1988. Custom curtains, blinds, headboards, bed skirts, upholstery and lounger pads for 5-star hotels and luxury residences.
+
+## Pages
+
+- [Home](/): Overview of Capricorn Drapery's craftsmanship, services, testimonials, gallery and contact details.
+
+## Optional
+
+- [Staff Login](/login): Internal staff login for the quotation system (not for public use).
