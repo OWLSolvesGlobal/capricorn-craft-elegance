@@ -3,19 +3,22 @@ import { Quote } from "lucide-react";
 
 const testimonials = [
   {
-    quote: "Capricorn Drapery delivers unmatched luxury and precision every time.",
-    client: "Sandy Lane Hotel",
-    title: "5-Star Resort",
+    quote:
+      "Decades of experience crafting bespoke drapery for Barbados' most discerning hotels and homes.",
+    client: "5-Star Resort Partner",
+    title: "West Coast, Barbados",
   },
   {
-    quote: "Their attention to detail is extraordinary — a partner in perfection.",
-    client: "Dwellings Furniture",
-    title: "Luxury Furnishings",
+    quote:
+      "A trusted partner for luxury soft furnishings, from concept through installation.",
+    client: "Luxury Furnishings Retailer",
+    title: "Barbados",
   },
   {
-    quote: "Flawless craftsmanship and timeless elegance in every piece.",
-    client: "Marriot Group",
-    title: "Luxury Hotel Group",
+    quote:
+      "Flawless craftsmanship and timeless elegance in every piece we deliver.",
+    client: "Hospitality Group",
+    title: "Caribbean Region",
   },
 ];
 
@@ -25,10 +28,10 @@ const Testimonials = () => {
       <div className="container mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-primary">
-            What 5-Star Hotels Say About Our Drapery
+            Trusted Across Barbados' Hospitality Sector
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Trusted by Barbados' most prestigious hotels and luxury establishments
+            Working with leading hotels, resorts and luxury residences across the island.
           </p>
         </div>
 
