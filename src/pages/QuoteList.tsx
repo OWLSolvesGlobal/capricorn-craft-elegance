@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -87,6 +88,16 @@ const QuoteList = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Quotes Dashboard — Capricorn Drapery Staff</title>
+        <meta name="description" content="Internal staff dashboard listing all Capricorn Drapery client quotations. Authorised personnel only." />
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href="https://capricorndrapery.com/quotes" />
+        <meta property="og:title" content="Quotes Dashboard — Capricorn Drapery Staff" />
+        <meta property="og:description" content="Internal staff dashboard for Capricorn Drapery quotations." />
+        <meta property="og:url" content="https://capricorndrapery.com/quotes" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <div className="container mx-auto px-4 py-8 max-w-5xl">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">

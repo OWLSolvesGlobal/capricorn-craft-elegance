@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -82,6 +83,16 @@ const QuoteView = () => {
 
   return (
     <div className="min-h-screen bg-muted/30">
+      <Helmet>
+        <title>{quote?.quote_number ? `Quotation ${quote.quote_number} — Capricorn Drapery` : "Quotation — Capricorn Drapery"}</title>
+        <meta name="description" content={quote?.client_name ? `Itemised Capricorn Drapery quotation for ${quote.client_name}. Staff view only.` : "Itemised Capricorn Drapery client quotation. Staff view only."} />
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href={`https://capricorndrapery.com/quotes/${id ?? ""}`} />
+        <meta property="og:title" content={quote?.quote_number ? `Quotation ${quote.quote_number} — Capricorn Drapery` : "Quotation — Capricorn Drapery"} />
+        <meta property="og:description" content="Internal Capricorn Drapery quotation detail." />
+        <meta property="og:url" content={`https://capricorndrapery.com/quotes/${id ?? ""}`} />
+        <meta property="og:type" content="website" />
+      </Helmet>
       {/* Action bar - hidden on print */}
       <div className="print:hidden bg-background border-b border-border sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 max-w-4xl flex items-center justify-between">
