@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -49,6 +50,16 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <Helmet>
+        <title>Staff Login — Capricorn Drapery Barbados</title>
+        <meta name="description" content="Staff sign-in for the Capricorn Drapery quotation system. Authorised personnel only." />
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href="https://capricorndrapery.com/login" />
+        <meta property="og:title" content="Staff Login — Capricorn Drapery" />
+        <meta property="og:description" content="Staff sign-in for the Capricorn Drapery quotation system." />
+        <meta property="og:url" content="https://capricorndrapery.com/login" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <div className="w-full max-w-md space-y-8">
         <div className="text-center">
           <img src={logo} alt="Capricorn Drapery" className="h-20 w-20 mx-auto rounded-lg bg-foreground/10 p-1" />
