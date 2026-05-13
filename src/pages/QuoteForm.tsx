@@ -132,6 +132,16 @@ const QuoteForm = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>New Quotation — Capricorn Drapery Staff</title>
+        <meta name="description" content="Create a new itemised client quotation for Capricorn Drapery's drapery and soft furnishing services. Staff only." />
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href="https://capricorndrapery.com/quotes/new" />
+        <meta property="og:title" content="New Quotation — Capricorn Drapery Staff" />
+        <meta property="og:description" content="Create a new client quotation in the Capricorn Drapery staff system." />
+        <meta property="og:url" content="https://capricorndrapery.com/quotes/new" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <div className="container mx-auto px-4 py-8 max-w-5xl">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
