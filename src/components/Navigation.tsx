@@ -25,6 +25,7 @@ const Navigation = () => {
 
   return (
     <nav
+      aria-label="Primary"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled ? "bg-background/95 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}
@@ -33,34 +34,35 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-20">
           <button
             onClick={() => scrollToSection("hero")}
-            className="flex items-center space-x-3 transition-transform hover:scale-105"
+            aria-label="Capricorn Drapery — back to top"
+            className="flex items-center space-x-3 rounded-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <img src={logo} alt="Capricorn Drapery" className="h-28 w-28 rounded-lg bg-white/90 p-1" />
+            <img src={logo} alt="" className="h-28 w-28 rounded-lg bg-white/90 p-1" />
           </button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <button
               onClick={() => scrollToSection("about")}
-              className="text-sm font-medium transition-colors hover:text-primary"
+              className="text-sm font-medium transition-colors hover:text-primary rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background px-1"
             >
               About
             </button>
             <button
               onClick={() => scrollToSection("craftsmanship")}
-              className="text-sm font-medium transition-colors hover:text-primary"
+              className="text-sm font-medium transition-colors hover:text-primary rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background px-1"
             >
               Craftsmanship
             </button>
             <button
               onClick={() => scrollToSection("testimonials")}
-              className="text-sm font-medium transition-colors hover:text-primary"
+              className="text-sm font-medium transition-colors hover:text-primary rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background px-1"
             >
               Testimonials
             </button>
             <button
               onClick={() => scrollToSection("gallery")}
-              className="text-sm font-medium transition-colors hover:text-primary"
+              className="text-sm font-medium transition-colors hover:text-primary rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background px-1"
             >
               Gallery
             </button>
@@ -81,40 +83,41 @@ const Navigation = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
         </div>
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 animate-fade-in">
+          <div id="mobile-menu" className="md:hidden py-4 animate-fade-in">
             <div className="flex flex-col space-y-4">
               <button
                 onClick={() => scrollToSection("about")}
-                className="text-sm font-medium text-left py-2 hover:text-primary transition-colors"
+                className="text-sm font-medium text-left py-2 px-1 rounded hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 About
               </button>
               <button
                 onClick={() => scrollToSection("craftsmanship")}
-                className="text-sm font-medium text-left py-2 hover:text-primary transition-colors"
+                className="text-sm font-medium text-left py-2 px-1 rounded hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Craftsmanship
               </button>
               <button
                 onClick={() => scrollToSection("testimonials")}
-                className="text-sm font-medium text-left py-2 hover:text-primary transition-colors"
+                className="text-sm font-medium text-left py-2 px-1 rounded hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Testimonials
               </button>
               <button
                 onClick={() => scrollToSection("gallery")}
-                className="text-sm font-medium text-left py-2 hover:text-primary transition-colors"
+                className="text-sm font-medium text-left py-2 px-1 rounded hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Gallery
               </button>
