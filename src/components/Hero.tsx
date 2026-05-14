@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { COMPANY_INFO } from "@/lib/constants";
 import { ChevronDown } from "lucide-react";
 import heroImage from "@/assets/hero-image.jpg";
 
@@ -28,6 +29,9 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-5 max-w-5xl mx-auto">
+        <p className="text-xs md:text-sm tracking-[0.3em] uppercase text-white/80 mb-5 animate-fade-up">
+          {COMPANY_INFO.tagline}
+        </p>
         <h1 id="hero-heading" className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 animate-fade-up">
           Luxury Curtains, Blinds & Drapery across Barbados
         </h1>
