@@ -1,8 +1,13 @@
+import { COMPANY_INFO } from "@/lib/constants";
+
 const About = () => {
   return (
     <section id="about" className="py-24 bg-background" aria-label="About Capricorn Drapery">
       <div className="container mx-auto px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
+          <p className="font-display italic text-base md:text-lg text-primary/80 mb-4 animate-fade-up">
+            {COMPANY_INFO.tagline}
+          </p>
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-8 text-primary animate-fade-up">
             Barbados' Premier Drapery Company Since 1988
           </h2>

@@ -151,7 +151,7 @@ export const COMPANY_INFO = {
   email: "capricorn@caribsurf.com",
   website: "www.capricorndrapery.com",
   vatRegistration: "3601157005",
-  tagline: "Absolutely Every And Anything In Soft Furnishings - ABSOLUTELY.",
+  tagline: "Absolutely Every And Anything In Soft Furnishing - ABSOLUTELY.",
   bankDetails: {
     bank: "CIBC FIRST CARIBBEAN INTERNATIONAL BANK",
     branch: "SUNSET CREST BRANCH ST JAMES",
