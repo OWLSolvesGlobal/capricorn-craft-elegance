@@ -263,7 +263,7 @@ export default function LineItemCard({ item, index, canRemove, onUpdate, onRemov
         </div>
         <div className="space-y-2">
           <Label>Image</Label>
-          <input type="file" accept="image/*" ref={fileInputRef} className="hidden" onChange={handleImageUpload} />
+          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" ref={fileInputRef} className="hidden" onChange={handleImageUpload} />
           {item.image_url ? (
             <div className="relative h-10 flex items-center gap-2">
               <img src={item.image_url} alt={`Preview of quotation item ${index + 1}`} className="h-10 w-10 rounded object-cover border border-border" />
