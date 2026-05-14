@@ -16,9 +16,17 @@ const Contact = () => {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [botcheck, setBotcheck] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Honeypot: if filled, silently drop (bots fill hidden fields)
+    if (botcheck) {
+      toast({ title: "Message Sent!", description: "We'll get back to you shortly." });
+      setFormData({ name: "", email: "", projectType: "", message: "" });
+      return;
+    }
 
     if (!formData.name || !formData.email || !formData.message) {
       toast({
@@ -43,6 +51,7 @@ const Contact = () => {
           message: formData.message,
           project_type: formData.projectType,
           from_name: "Capricorn Drapery Website",
+          botcheck: botcheck,
         }),
       });
 
@@ -147,6 +156,17 @@ const Contact = () => {
 
           {/* Contact Form */}
           <form onSubmit={handleSubmit} className="space-y-6 animate-fade-up" style={{ animationDelay: "0.2s" }}>
+            {/* Honeypot field — hidden from users, filled by bots. Web3Forms filters these automatically. */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              checked={!!botcheck}
+              onChange={(e) => setBotcheck(e.target.checked ? "true" : "")}
+              style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+            />
             <div>
               <label htmlFor="name" className="block text-sm font-medium mb-2">
                 Name *
