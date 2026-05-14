@@ -11,9 +11,8 @@ import logo from "@/assets/new_logo.png";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isSignUp, setIsSignUp] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { signIn, signUp, user } = useAuth();
+  const { signIn, user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -25,9 +24,7 @@ const Login = () => {
     e.preventDefault();
     setIsLoading(true);
 
-    const { error } = isSignUp
-      ? await signUp(email, password)
-      : await signIn(email, password);
+    const { error } = await signIn(email, password);
 
     setIsLoading(false);
 
@@ -37,12 +34,6 @@ const Login = () => {
         description: error.message,
         variant: "destructive",
       });
-    } else if (isSignUp) {
-      toast({
-        title: "Account created",
-        description: "Please check your email to verify your account before signing in.",
-      });
-      setIsSignUp(false);
     } else {
       navigate("/quotes");
     }
@@ -64,10 +55,10 @@ const Login = () => {
         <div className="text-center">
           <img src={logo} alt="Capricorn Drapery" className="h-20 w-20 mx-auto rounded-lg bg-foreground/10 p-1" />
           <h1 className="mt-4 text-2xl font-display text-foreground">
-            {isSignUp ? "Create Account" : "Staff Login"}
+            Staff Login
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {isSignUp ? "Sign up for the quotation system" : "Sign in to access the quotation system"}
+            Sign in to access the quotation system
           </p>
         </div>
 
@@ -96,18 +87,12 @@ const Login = () => {
             />
           </div>
           <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? "Please wait..." : isSignUp ? "Create Account" : "Sign In"}
+            {isLoading ? "Please wait..." : "Sign In"}
           </Button>
         </form>
 
-        <p className="text-center text-sm text-muted-foreground">
-          {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
-          <button
-            onClick={() => setIsSignUp(!isSignUp)}
-            className="text-primary hover:underline font-medium"
-          >
-            {isSignUp ? "Sign in" : "Sign up"}
-          </button>
+        <p className="text-center text-xs text-muted-foreground">
+          Accounts are provisioned by the administrator. Contact your manager for access.
         </p>
 
         <div className="text-center">

@@ -21,6 +21,22 @@ Deno.serve(async (req) => {
       );
     }
 
+    // Length limits to prevent abuse
+    if (
+      typeof name !== "string" || name.length > 200 ||
+      typeof email !== "string" || email.length > 320 ||
+      typeof message !== "string" || message.length > 5000 ||
+      (projectType && (typeof projectType !== "string" || projectType.length > 200))
+    ) {
+      return new Response(
+        JSON.stringify({ error: "Invalid input" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const escHtml = (s: string) =>
+      s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
     // Save to database
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -42,11 +58,11 @@ Deno.serve(async (req) => {
     // Send email notification via Supabase's built-in SMTP
     const emailHtml = `
       <h2>New Contact Form Submission</h2>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Project Type:</strong> ${projectType || "Not specified"}</p>
+      <p><strong>Name:</strong> ${escHtml(name)}</p>
+      <p><strong>Email:</strong> ${escHtml(email)}</p>
+      <p><strong>Project Type:</strong> ${escHtml(projectType || "Not specified")}</p>
       <p><strong>Message:</strong></p>
-      <p>${message.replace(/\n/g, "<br>")}</p>
+      <p>${escHtml(message).replace(/\n/g, "<br>")}</p>
       <hr>
       <p style="color: #888; font-size: 12px;">Submitted via capricorndrapery.com contact form</p>
     `;
