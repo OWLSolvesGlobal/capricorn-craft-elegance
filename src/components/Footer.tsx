@@ -1,4 +1,5 @@
 import logo from "@/assets/new_logo.png";
+import { COMPANY_INFO } from "@/lib/constants";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -20,7 +21,7 @@ const Footer = () => {
             <div className="flex items-center mb-4">
               <img src={logo} alt="Capricorn Drapery" className="h-28 w-28 rounded-lg bg-white/90 p-1" />
             </div>
-            <p className="text-sm text-muted-foreground italic mb-2">Excellence, Perfected.</p>
+            <p className="text-sm text-foreground italic mb-2">{COMPANY_INFO.tagline}</p>
             <p className="text-xs text-muted-foreground">
               Bldg. 12 Wildey Industrial Park, Wildey, St. Michael, Barbados
             </p>
