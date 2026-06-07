@@ -41,6 +41,133 @@ export type Database = {
         }
         Relationships: []
       }
+      invoice_items: {
+        Row: {
+          description: string | null
+          fabric: string | null
+          height: number | null
+          id: string
+          image_url: string | null
+          invoice_id: string
+          labour_cost: number
+          location: string | null
+          notes: string | null
+          quantity: number
+          return_thickness: number | null
+          service_type: string
+          sort_order: number
+          unit_price: number
+          width: number | null
+        }
+        Insert: {
+          description?: string | null
+          fabric?: string | null
+          height?: number | null
+          id?: string
+          image_url?: string | null
+          invoice_id: string
+          labour_cost?: number
+          location?: string | null
+          notes?: string | null
+          quantity?: number
+          return_thickness?: number | null
+          service_type: string
+          sort_order?: number
+          unit_price?: number
+          width?: number | null
+        }
+        Update: {
+          description?: string | null
+          fabric?: string | null
+          height?: number | null
+          id?: string
+          image_url?: string | null
+          invoice_id?: string
+          labour_cost?: number
+          location?: string | null
+          notes?: string | null
+          quantity?: number
+          return_thickness?: number | null
+          service_type?: string
+          sort_order?: number
+          unit_price?: number
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          amount_paid: number
+          client_address: string | null
+          client_email: string | null
+          client_name: string
+          client_phone: string | null
+          created_at: string
+          date_issued: string
+          due_date: string | null
+          id: string
+          invoice_number: string
+          notes: string | null
+          quote_id: string | null
+          sheet_synced_at: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_paid?: number
+          client_address?: string | null
+          client_email?: string | null
+          client_name: string
+          client_phone?: string | null
+          created_at?: string
+          date_issued?: string
+          due_date?: string | null
+          id?: string
+          invoice_number: string
+          notes?: string | null
+          quote_id?: string | null
+          sheet_synced_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_paid?: number
+          client_address?: string | null
+          client_email?: string | null
+          client_name?: string
+          client_phone?: string | null
+          created_at?: string
+          date_issued?: string
+          due_date?: string | null
+          id?: string
+          invoice_number?: string
+          notes?: string | null
+          quote_id?: string | null
+          sheet_synced_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       quote_items: {
         Row: {
           description: string | null
@@ -113,6 +240,7 @@ export type Database = {
           id: string
           notes: string | null
           quote_number: string
+          sheet_synced_at: string | null
           status: string
           updated_at: string
           user_id: string
@@ -126,6 +254,7 @@ export type Database = {
           id?: string
           notes?: string | null
           quote_number: string
+          sheet_synced_at?: string | null
           status?: string
           updated_at?: string
           user_id: string
@@ -139,18 +268,74 @@ export type Database = {
           id?: string
           notes?: string | null
           quote_number?: string
+          sheet_synced_at?: string | null
           status?: string
           updated_at?: string
           user_id?: string
         }
         Relationships: []
       }
+      receipts: {
+        Row: {
+          amount_received: number
+          client_name: string
+          created_at: string
+          date: string
+          id: string
+          invoice_id: string | null
+          method: string
+          notes: string | null
+          receipt_number: string
+          sheet_synced_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_received?: number
+          client_name: string
+          created_at?: string
+          date?: string
+          id?: string
+          invoice_id?: string | null
+          method?: string
+          notes?: string | null
+          receipt_number: string
+          sheet_synced_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_received?: number
+          client_name?: string
+          created_at?: string
+          date?: string
+          id?: string
+          invoice_id?: string | null
+          method?: string
+          notes?: string | null
+          receipt_number?: string
+          sheet_synced_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "receipts_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      generate_invoice_number: { Args: never; Returns: string }
       generate_quote_number: { Args: never; Returns: string }
+      generate_receipt_number: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never

@@ -17,7 +17,7 @@ const Login = () => {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (user) navigate("/quotes", { replace: true });
+    if (user) navigate("/dashboard", { replace: true });
   }, [user, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -35,7 +35,7 @@ const Login = () => {
         variant: "destructive",
       });
     } else {
-      navigate("/quotes");
+      navigate("/dashboard");
     }
   };
 

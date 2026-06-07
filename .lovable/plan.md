@@ -1,107 +1,98 @@
-
-# Google Sheets integration for the staff portal
-
 ## Goal
-After staff log in, show a dashboard summarising the master Google Sheet (Quotes, Invoices, Receipts) and let them search any client and view all rows tied to that client — without leaving the website.
 
-## Recommended Google Sheet structure
+Turn the staff login area into a one-stop workspace: land on a Sheet-backed Dashboard, create Quotes / Invoices / Receipts in-app, persist them in Lovable Cloud, and mirror every save to the Google Sheet so the existing reporting workflow keeps working.
 
-The integration works best if every tab follows a strict, predictable shape. I'd recommend reorganising the sheet into **three tabs** with these exact column headers in **row 1** (header text must match exactly — they become the keys we read in code):
+## Architecture
 
-### Tab 1 — `Quotes`
-| Column | Notes |
-|---|---|
-| Quote Number | e.g. `CD-20260607-001`. Primary key. |
-| Date | ISO `YYYY-MM-DD` preferred. |
-| Client Name | Must match exactly across all 3 tabs (used to join). |
-| Client Email | |
-| Client Phone | |
-| Project / Description | Free text. |
-| Subtotal | Number, no currency symbol. |
-| VAT (17.5%) | Number. |
-| Total | Number. |
-| Status | `draft` / `sent` / `accepted` / `declined` / `expired`. |
+```text
+              ┌──────────────────────────────────────┐
+              │   Staff browser (React, /dashboard)  │
+              └──────────────┬───────────────────────┘
+                             │  authed REST
+              ┌──────────────▼───────────────────────┐
+              │  Lovable Cloud (Supabase)            │
+              │  • quotes / quote_items (existing)   │
+              │  • invoices / invoice_items (new)    │
+              │  • receipts (new)                    │
+              └──────┬─────────────────────┬─────────┘
+                     │                     │ after-save trigger via edge fn
+                     │ reads               ▼
+              ┌──────▼──────┐      ┌────────────────────────────┐
+              │ sheets-read │      │ sheets-write (new edge fn) │
+              │ (existing)  │      │  appends/updates Quotes,   │
+              └─────────────┘      │  Invoices, Receipts tabs   │
+                                   └────────────────────────────┘
+                                                │
+                                                ▼
+                                      Google Sheets connector
+                                      (values:append / batchUpdate)
+```
 
-### Tab 2 — `Invoices`
-| Column | Notes |
-|---|---|
-| Invoice Number | Primary key. |
-| Date Issued | |
-| Due Date | Used for aging buckets. |
-| Quote Number | Optional link back to Quotes tab. |
-| Client Name | Must match Quotes tab spelling. |
-| Total | Number. |
-| Amount Paid | Number; defaults `0`. |
-| Balance | Formula: `=Total - Amount Paid`. |
-| Status | `unpaid` / `partial` / `paid` / `overdue`. |
+Supabase remains the source of truth. After every successful insert/update, the client calls the new `sheets-write` edge function which mirrors the row to the matching tab. If the Sheet write fails we surface a toast but the DB record is kept (we add a `sheet_synced_at` column so a future retry button is trivial).
 
-### Tab 3 — `Receipts`
-| Column | Notes |
-|---|---|
-| Receipt Number | Primary key. |
-| Date | |
-| Invoice Number | Links back to Invoices. |
-| Client Name | Must match. |
-| Amount Received | Number. |
-| Method | `cash` / `cheque` / `transfer` / `card`. |
+## Numbering
 
-### Rules to make this seamless
-- **One header row per tab** (row 1). No merged cells, no banner rows above headers.
-- **No blank rows** in the middle of data — they truncate reads.
-- **Client Name is the join key.** Pick one canonical spelling per client and stick to it. (We can add a hidden `Clients` tab later if you want a dropdown-validated client list.)
-- **Numbers as numbers**, not strings. No "BBD$" prefix in money columns — currency is rendered by the app.
-- **Dates as real dates** (Google Sheets date type), not text.
-- **Don't rename tabs or columns** once we wire them up. If you need to add a column, append it to the right.
+Confirmed format: `CD-Q-YYYYMMDD-XXX`, `CD-I-YYYYMMDD-XXX`, `CD-R-YYYYMMDD-XXX`.
 
-## What gets built in the app
+- Existing `generate_quote_number()` returns `CD-YYYYMMDD-XXX`. We update it to emit `CD-Q-…` and add sibling functions `generate_invoice_number()` and `generate_receipt_number()` that scan their respective tables.
+- Existing quote rows keep their `CD-YYYYMMDD-XXX` values (no rewrite); only new ones use the new prefix. This is non-breaking because numbers are free-form text.
 
-### 1. Connect the Google Sheets connector
-Link the workspace's Google account once (you'll click through an OAuth popup). The sheet's owner account is what reads the data. Make sure that account has at least **viewer** access to the sheet.
+## Database changes (one migration)
 
-### 2. Secure backend edge function: `sheets-read`
-A single Lovable Cloud edge function does all the reading. The browser never talks to Google directly. Flow per request:
-1. Verify the caller is a logged-in staff user (JWT check).
-2. Call the Lovable connector gateway: `GET /google_sheets/v4/spreadsheets/{id}/values:batchGet?ranges=Quotes!A:Z&ranges=Invoices!A:Z&ranges=Receipts!A:Z`.
-3. Parse each tab into typed records using the header row.
-4. Return JSON shaped for the UI.
+1. `invoices` — `id`, `user_id`, `invoice_number` (unique), `quote_id` (nullable FK to quotes), `client_name`, `client_email`, `client_phone`, `client_address`, `date_issued`, `due_date`, `status` (`unpaid`/`partial`/`paid`/`overdue`), `notes`, `sheet_synced_at`, timestamps.
+2. `invoice_items` — copy of `quote_items` shape (so we can carry line detail when converting from a quote).
+3. `receipts` — `id`, `user_id`, `receipt_number` (unique), `invoice_id` (FK), `client_name`, `date`, `amount_received`, `method` (`cash`/`cheque`/`transfer`/`card`), `notes`, `sheet_synced_at`, timestamps.
+4. New SQL functions `generate_invoice_number()` and `generate_receipt_number()`; update `generate_quote_number()` to the `CD-Q-` prefix.
+5. RLS: `user_id = auth.uid()` policies on all three new tables (same pattern as `quotes`); GRANTs to `authenticated` and `service_role`.
 
-The spreadsheet ID (`1-ou2-_Y8t6Wsd2dzor8-m-fvAuEGsDGk8eGQJlovS8w`) is stored as a non-secret config value. Results are cached for ~60 seconds in-memory to keep the dashboard snappy.
+No schema changes to existing `quotes` / `quote_items` other than adding `sheet_synced_at` column.
 
-The function supports three actions via a query parameter:
-- `?action=summary` → aggregated KPIs for the dashboard.
-- `?action=clients` → distinct client list for the search autocomplete.
-- `?action=client&name=...` → all rows for one client across the three tabs.
+## Frontend changes
 
-### 3. New page: `/dashboard` (staff-only)
-Added behind `ProtectedRoute`, linked from `/quotes`. Sections:
-- **Totals per tab** — cards showing row count + summed Total for Quotes, Invoices, Receipts.
-- **Outstanding balances** — sum of unpaid invoice balance + aging buckets (0–30, 31–60, 60+ days) computed from `Due Date` vs today.
-- **Recent activity** — latest 10 entries across all three tabs, newest first, with a small icon indicating type.
-- **Per-client rollup** — table: client name, # quotes, total quoted, total invoiced, total received, outstanding.
-- **Client search bar** at the top with autocomplete from the distinct client list.
+- **Login redirect** → `/dashboard` (currently goes to `/quotes`). Auth context unchanged.
+- **Dashboard (`/dashboard`)** — already exists; we add a "New Quote" primary action button in the header and a small "Sync status" indicator (counts rows pending Sheet mirror).
+- **Top nav for staff area** — small header with Dashboard / Quotes / Invoices / Receipts / Clients links plus user menu. Renders on every authed route.
+- **QuoteView (`/quotes/:id`)** — add two buttons:
+  - "Convert to Invoice" → opens `/invoices/new?from=:quoteId` pre-filled (client + line items + totals copied; due date defaults to +14 days).
+  - Disabled if an invoice already references this quote.
+- **Invoices**
+  - `/invoices` — list view (mirrors `QuoteList`).
+  - `/invoices/new` and `/invoices/:id` — form mirroring `QuoteForm` with extra fields: `Date Issued`, `Due Date`, `Amount Paid`, `Status`. Line items reused from `LineItemCard`.
+  - `/invoices/:id` view page with PDF export (same renderer style as quotes) and "Record receipt" button.
+- **Receipts**
+  - `/receipts` — list view.
+  - `/receipts/new?from=:invoiceId` — small form: amount, date, method, notes. Status on parent invoice auto-updates (paid / partial) via a tiny client-side calc on save.
+  - `/receipts/:id` view page with PDF export.
+- **Client detail (`/clients/:name`)** — already exists from Sheet read; no change.
 
-### 4. New page: `/clients/:name` (staff-only)
-Triggered from search results or rollup table rows. Shows:
-- Client header (name, email, phone — pulled from most recent quote).
-- Three sub-sections: Quotes, Invoices, Receipts — each a table of that client's rows.
-- "Outstanding" badge showing unpaid balance.
+## Sheet mirroring (`sheets-write` edge function)
 
-### 5. Navigation
-Add a "Dashboard" link in the staff header next to "Quotes".
+POST endpoint, JWT-protected. Body: `{ kind: 'quote'|'invoice'|'receipt', op: 'append'|'update', row: {…} }`.
 
-## Privacy & security
-- Sheet data never reaches the browser without an authenticated session.
-- Edge function rejects requests without a valid Supabase JWT.
-- Google credentials live only in the Lovable connector gateway — never in client code, never in the repo.
-- No new database tables required.
+- Maps DB record → row array matching the agreed column order for that tab (see plan from earlier session: `Quotes`, `Invoices`, `Receipts`).
+- `append` → calls `values:append` on the target tab.
+- `update` → looks up the row by primary number (`Quote Number` / `Invoice Number` / `Receipt Number`) via `values.get` on column A, then `values.update` on that row.
+- On success, the client patches `sheet_synced_at = now()` on the DB row.
 
-## What I need from you before building
-1. **Confirm the sheet structure above is acceptable** — or tell me which column names differ from what's already there so I match your current layout.
-2. **Confirm the sheet is shared** with the Google account you'll use when linking the connector (viewer access is enough).
-3. After approval I'll: (a) link the Google Sheets connector, (b) create the edge function, (c) add `/dashboard` and `/clients/:name` pages.
+The `sheets-read` function gets a 60s in-memory cache invalidator triggered by `sheets-write` so the dashboard reflects new rows immediately after creation.
 
-## Out of scope (for now)
-- Writing back to the sheet from the website.
-- Editing invoices/receipts in-app.
-- Email/PDF generation from sheet rows.
-Happy to add any of these in a follow-up.
+## Google Sheet structure (recap, no change from prior plan)
+
+Three tabs with the exact headers from `.lovable/plan.md` (Quotes / Invoices / Receipts). Confirm those headers exist in the live sheet before mirroring goes live; if any column is missing the write call will fail with a clear error.
+
+## Out of scope
+
+- Editing in-Sheet rows from outside the app (admins still edit historic rows directly in Sheets).
+- Email sending (Resend wiring) — can be added later as a "Send" button per document.
+- Multi-currency.
+- Migrating existing `CD-YYYYMMDD-XXX` quote numbers to the new `CD-Q-` prefix.
+
+## Build order
+
+1. Migration: new tables, RLS, numbering functions, `sheet_synced_at`.
+2. `sheets-write` edge function + cache invalidation hook in `sheets-read`.
+3. Login redirect → `/dashboard`; staff top nav component.
+4. Invoices CRUD (list + form + view + PDF + mirror).
+5. Quote → Invoice converter.
+6. Receipts CRUD (form + view + PDF + mirror + invoice status update).
+7. QA: create one quote → convert → record receipt → confirm all three tabs in Sheet update.

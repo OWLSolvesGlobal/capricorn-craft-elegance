@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { generateQuoteExcel } from "@/lib/excelExport";
 import { VAT_RATE, COMPANY_INFO } from "@/lib/constants";
-import { ArrowLeft, Download, Printer } from "lucide-react";
+import { ArrowLeft, Download, Printer, FileOutput } from "lucide-react";
 
 function getSectionLabel(serviceType: string): string {
   if (serviceType.includes("Curtains")) return "MAKING UP";
@@ -105,6 +105,9 @@ const QuoteView = () => {
             </Button>
             <Button size="sm" onClick={handleDownload}>
               <Download className="h-4 w-4 mr-2" /> Download Excel
+            </Button>
+            <Button size="sm" variant="default" onClick={() => navigate(`/invoices/new?fromQuote=${id}`)}>
+              <FileOutput className="h-4 w-4 mr-2" /> Convert to Invoice
             </Button>
           </div>
         </div>
