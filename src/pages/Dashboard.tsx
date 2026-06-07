@@ -30,14 +30,7 @@ const Dashboard = () => {
 
   const load = async () => {
     setLoading(true);
-    const { data, error } = await supabase.functions.invoke("sheets-read", {
-      method: "GET",
-      body: undefined,
-      // @ts-expect-error - query is supported at runtime via URL
-    });
-    // Fallback: invoke with query string via direct fetch since the SDK lacks query params
-    let result = data;
-    if (error || !data) {
+    try {
       const { data: { session } } = await supabase.auth.getSession();
       const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/sheets-read?action=summary`;
       const res = await fetch(url, {
@@ -49,13 +42,14 @@ const Dashboard = () => {
       if (!res.ok) {
         const msg = await res.text();
         toast({ title: "Could not load sheet", description: msg, variant: "destructive" });
-        setLoading(false);
         return;
       }
-      result = await res.json();
+      setSummary((await res.json()) as SummaryResponse);
+    } catch (e) {
+      toast({ title: "Network error", description: e instanceof Error ? e.message : String(e), variant: "destructive" });
+    } finally {
+      setLoading(false);
     }
-    setSummary(result as SummaryResponse);
-    setLoading(false);
   };
 
   useEffect(() => { load(); }, []);
