@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { generateQuoteExcel } from "@/lib/excelExport";
-import { Plus, Download, Trash2, LogOut, ArrowLeft, Eye } from "lucide-react";
+import { Plus, Download, Trash2, LogOut, ArrowLeft, Eye, LayoutDashboard } from "lucide-react";
 
 interface Quote {
   id: string;
@@ -108,6 +108,9 @@ const QuoteList = () => {
             <h1 className="text-2xl font-display text-foreground">Quotes</h1>
           </div>
           <div className="flex gap-2">
+            <Button variant="outline" onClick={() => navigate("/dashboard")}>
+              <LayoutDashboard className="h-4 w-4 mr-2" /> Dashboard
+            </Button>
             <Button onClick={() => navigate("/quotes/new")}>
               <Plus className="h-4 w-4 mr-2" /> New Quote
             </Button>
