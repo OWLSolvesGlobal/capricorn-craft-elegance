@@ -10,6 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { VAT_RATE } from "@/lib/constants";
 import { generateQuoteExcel } from "@/lib/excelExport";
+import { mirrorToSheet, markSynced } from "@/lib/sheetMirror";
+import { quoteSheetRow } from "@/lib/sheetRows";
 import { Plus, ArrowLeft, Download, Save } from "lucide-react";
 import LineItemCard, { LineItem, emptyItem } from "@/components/quote/LineItemCard";
 
@@ -108,6 +110,20 @@ const QuoteForm = () => {
       if (itemsError) throw itemsError;
 
       toast({ title: "Saved", description: `Quote ${quoteNumber} saved successfully.` });
+
+      // Mirror to Google Sheet (best-effort)
+      const mirror = await mirrorToSheet("quote", "append", quoteSheetRow({
+        quote_number: quoteNumber,
+        created_at: quoteData.created_at,
+        client_name: clientName.trim(),
+        client_email: clientEmail.trim(),
+        client_phone: clientPhone.trim(),
+        notes: notes.trim(),
+        status: "draft",
+        items,
+      }));
+      if (mirror.ok) await markSynced("quotes", quoteData.id);
+      else toast({ title: "Sheet sync failed", description: mirror.error ?? "Saved locally only.", variant: "destructive" });
 
       if (download) {
         generateQuoteExcel({
