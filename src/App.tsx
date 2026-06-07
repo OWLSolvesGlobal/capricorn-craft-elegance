@@ -12,6 +12,11 @@ import QuoteForm from "./pages/QuoteForm";
 import QuoteView from "./pages/QuoteView";
 import Dashboard from "./pages/Dashboard";
 import ClientDetail from "./pages/ClientDetail";
+import InvoiceList from "./pages/InvoiceList";
+import InvoiceForm from "./pages/InvoiceForm";
+import InvoiceView from "./pages/InvoiceView";
+import ReceiptList from "./pages/ReceiptList";
+import ReceiptForm from "./pages/ReceiptForm";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +36,11 @@ const App = () => (
             <Route path="/quotes/:id" element={<ProtectedRoute><QuoteView /></ProtectedRoute>} />
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/clients/:name" element={<ProtectedRoute><ClientDetail /></ProtectedRoute>} />
+            <Route path="/invoices" element={<ProtectedRoute><InvoiceList /></ProtectedRoute>} />
+            <Route path="/invoices/new" element={<ProtectedRoute><InvoiceForm /></ProtectedRoute>} />
+            <Route path="/invoices/:id" element={<ProtectedRoute><InvoiceView /></ProtectedRoute>} />
+            <Route path="/receipts" element={<ProtectedRoute><ReceiptList /></ProtectedRoute>} />
+            <Route path="/receipts/new" element={<ProtectedRoute><ReceiptForm /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
