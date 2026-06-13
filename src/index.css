@@ -151,8 +151,7 @@
   }
 
   .animate-fade-up {
-    animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    opacity: 0;
+    animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .animate-slide-in {
@@ -160,13 +159,11 @@
   }
 
   .animate-scale-in {
-    animation: scaleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    opacity: 0;
+    animation: scaleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .animate-reveal {
-    animation: reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    opacity: 0;
+    animation: reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .parallax-slow {
