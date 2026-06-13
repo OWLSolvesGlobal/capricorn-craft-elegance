@@ -1,6 +1,3 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Quote } from "lucide-react";
-
 const testimonials = [
   {
     quote:
@@ -24,35 +21,55 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section id="testimonials" className="py-24 bg-muted/30">
+    <section id="testimonials" className="py-28 bg-muted/20">
       <div className="container mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-primary">
-            Trusted Across Barbados' Hospitality Sector
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Working with leading hotels, resorts and luxury residences across the island.
+        {/* Section header */}
+        <div className="text-center mb-20">
+          <p className="text-xs tracking-[0.4em] uppercase text-primary/60 mb-6 animate-fade-up">
+            Trusted Partners
           </p>
+          <div className="gold-line w-12 mx-auto mb-8 animate-fade-up" style={{ animationDelay: "0.1s" }} />
+          <h2
+            className="font-display text-3xl md:text-5xl font-bold text-foreground animate-fade-up"
+            style={{ animationDelay: "0.15s" }}
+          >
+            Trusted Across
+            <br />
+            <span className="font-light italic text-foreground/70">Barbados' Hospitality Sector</span>
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        {/* Testimonial cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {testimonials.map((testimonial, index) => (
-            <Card
+            <div
               key={testimonial.client}
-              className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 animate-fade-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="relative p-8 md:p-10 animate-fade-up group"
+              style={{ animationDelay: `${0.2 + index * 0.1}s` }}
             >
-              <CardContent className="p-8">
-                <Quote className="w-10 h-10 text-primary/20 mb-4" />
-                <p className="text-lg italic text-foreground mb-6 leading-relaxed">
+              {/* Decorative quote mark */}
+              <div
+                className="font-display text-6xl text-primary/10 absolute top-4 left-6 leading-none select-none"
+                aria-hidden="true"
+              >
+                "
+              </div>
+
+              <div className="relative">
+                <p className="text-base text-foreground/80 italic leading-[1.9] mb-8 font-light">
                   "{testimonial.quote}"
                 </p>
-                <div className="border-t pt-4">
-                  <p className="font-semibold text-foreground">{testimonial.client}</p>
-                  <p className="text-sm text-muted-foreground">{testimonial.title}</p>
-                </div>
-              </CardContent>
-            </Card>
+
+                <div className="gold-line w-8 mb-5" />
+
+                <p className="text-sm font-medium text-foreground tracking-wide">
+                  {testimonial.client}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1 tracking-wider uppercase">
+                  {testimonial.title}
+                </p>
+              </div>
+            </div>
           ))}
         </div>
       </div>

@@ -21,7 +21,6 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Honeypot: if filled, silently drop (bots fill hidden fields)
     if (botcheck) {
       toast({ title: "Message Sent!", description: "We'll get back to you shortly." });
       setFormData({ name: "", email: "", projectType: "", message: "" });
@@ -39,7 +38,6 @@ const Contact = () => {
 
     setIsSubmitting(true);
     try {
-      // Send via Web3Forms for email notification
       const web3Response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -57,7 +55,6 @@ const Contact = () => {
 
       if (!web3Response.ok) throw new Error("Web3Forms submission failed");
 
-      // Also save to database for record keeping
       await supabase.from("contact_submissions").insert({
         name: formData.name,
         email: formData.email,
@@ -83,64 +80,86 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-muted/30">
+    <section id="contact" className="py-28 bg-muted/20">
       <div className="container mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-primary">
-            Get a Free Drapery Consultation
+        {/* Section header */}
+        <div className="text-center mb-20">
+          <p className="text-xs tracking-[0.4em] uppercase text-primary/60 mb-6 animate-fade-up">
+            Get In Touch
+          </p>
+          <div className="gold-line w-12 mx-auto mb-8 animate-fade-up" style={{ animationDelay: "0.1s" }} />
+          <h2
+            className="font-display text-3xl md:text-5xl font-bold text-foreground animate-fade-up"
+            style={{ animationDelay: "0.15s" }}
+          >
+            Free Drapery
+            <br />
+            <span className="font-light italic text-foreground/70">Consultation</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to transform your space with custom curtains, blinds or soft furnishings? Contact us for a free quote.
+          <p
+            className="text-base text-muted-foreground max-w-lg mx-auto mt-6 animate-fade-up"
+            style={{ animationDelay: "0.2s" }}
+          >
+            Ready to transform your space with custom curtains, blinds or soft furnishings?
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-5xl mx-auto">
           {/* Contact Information */}
-          <div className="space-y-8 animate-fade-up">
-            <div>
-              <h3 className="font-display text-2xl font-semibold mb-6">Contact Information</h3>
-              <div className="space-y-4">
-                <div className="flex items-start space-x-4">
-                  <MapPin className="w-6 h-6 text-primary mt-1" />
-                  <div>
-                    <p className="font-medium">Location</p>
-                    <a
-                      href="https://www.google.com/maps/place/Capricorn+Drapery/@13.0936896,-59.5883481,17z"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors underline-offset-4 hover:underline"
-                    >
-                      Bldg. 12 Wildey Industrial Park, Wildey, St. Michael, Barbados
-                    </a>
-                  </div>
+          <div className="space-y-10 animate-fade-up">
+            <div className="space-y-6">
+              <div className="flex items-start space-x-5 group">
+                <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-5 h-5 text-primary/50 group-hover:text-primary transition-colors" strokeWidth={1.5} />
                 </div>
-                <div className="flex items-start space-x-4">
-                  <Phone className="w-6 h-6 text-primary mt-1" />
-                  <div>
-                    <p className="font-medium">Phone</p>
-                    <p className="text-muted-foreground">+1 (246) 426-1558</p>
-                  </div>
+                <div>
+                  <p className="text-xs tracking-[0.15em] uppercase text-primary/50 mb-1">Location</p>
+                  <a
+                    href="https://www.google.com/maps/place/Capricorn+Drapery/@13.0936896,-59.5883481,17z"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-foreground/70 hover:text-primary transition-colors"
+                  >
+                    Bldg. 12 Wildey Industrial Park,
+                    <br />
+                    Wildey, St. Michael, Barbados
+                  </a>
                 </div>
-                <div className="flex items-start space-x-4">
-                  <Mail className="w-6 h-6 text-primary mt-1" />
-                  <div>
-                    <p className="font-medium">Email</p>
-                    <p className="text-muted-foreground">info@capricorndrapery.com</p>
-                  </div>
+              </div>
+
+              <div className="flex items-start space-x-5 group">
+                <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+                  <Phone className="w-5 h-5 text-primary/50 group-hover:text-primary transition-colors" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <p className="text-xs tracking-[0.15em] uppercase text-primary/50 mb-1">Phone</p>
+                  <p className="text-sm text-foreground/70">+1 (246) 426-1558</p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-5 group">
+                <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-5 h-5 text-primary/50 group-hover:text-primary transition-colors" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <p className="text-xs tracking-[0.15em] uppercase text-primary/50 mb-1">Email</p>
+                  <p className="text-sm text-foreground/70">info@capricorndrapery.com</p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-card p-6 rounded-lg border">
-              <h4 className="font-semibold text-lg mb-3">Business Hours</h4>
-              <div className="space-y-2 text-sm text-muted-foreground">
-                <p>Monday - Friday: 8:00 AM - 5:00 PM</p>
+            <div className="gold-line" />
+
+            <div>
+              <p className="text-xs tracking-[0.15em] uppercase text-primary/50 mb-4">Business Hours</p>
+              <div className="space-y-2 text-sm text-foreground/60">
+                <p>Monday – Friday: 8:00 AM – 5:00 PM</p>
                 <p>Saturday: By Appointment</p>
                 <p>Sunday: Closed</p>
               </div>
             </div>
 
-            <div className="rounded-lg overflow-hidden border h-48">
+            <div className="overflow-hidden h-52 border border-border/30">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1926.7!2d-59.5883481!3d13.0936896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c43f7f748b07887%3A0x1372ca078b40d057!2sCapricorn%20Drapery!5e0!3m2!1sen!2s!4v1700000000000"
                 width="100%"
@@ -155,8 +174,11 @@ const Contact = () => {
           </div>
 
           {/* Contact Form */}
-          <form onSubmit={handleSubmit} className="space-y-6 animate-fade-up" style={{ animationDelay: "0.2s" }}>
-            {/* Honeypot field — hidden from users, filled by bots. Web3Forms filters these automatically. */}
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-6 animate-fade-up"
+            style={{ animationDelay: "0.2s" }}
+          >
             <input
               type="checkbox"
               name="botcheck"
@@ -167,8 +189,9 @@ const Contact = () => {
               onChange={(e) => setBotcheck(e.target.checked ? "true" : "")}
               style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
             />
+
             <div>
-              <label htmlFor="name" className="block text-sm font-medium mb-2">
+              <label htmlFor="name" className="block text-xs tracking-[0.15em] uppercase text-foreground/50 mb-3">
                 Name *
               </label>
               <Input
@@ -178,11 +201,12 @@ const Contact = () => {
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Your name"
                 required
+                className="bg-transparent border-border/40 focus:border-primary/50 transition-colors"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium mb-2">
+              <label htmlFor="email" className="block text-xs tracking-[0.15em] uppercase text-foreground/50 mb-3">
                 Email *
               </label>
               <Input
@@ -192,11 +216,12 @@ const Contact = () => {
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="your@email.com"
                 required
+                className="bg-transparent border-border/40 focus:border-primary/50 transition-colors"
               />
             </div>
 
             <div>
-              <label htmlFor="projectType" className="block text-sm font-medium mb-2">
+              <label htmlFor="projectType" className="block text-xs tracking-[0.15em] uppercase text-foreground/50 mb-3">
                 Project Type
               </label>
               <Input
@@ -205,11 +230,12 @@ const Contact = () => {
                 value={formData.projectType}
                 onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                 placeholder="e.g., Curtains, Headboards, Full Renovation"
+                className="bg-transparent border-border/40 focus:border-primary/50 transition-colors"
               />
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-sm font-medium mb-2">
+              <label htmlFor="message" className="block text-xs tracking-[0.15em] uppercase text-foreground/50 mb-3">
                 Message *
               </label>
               <Textarea
@@ -219,11 +245,23 @@ const Contact = () => {
                 placeholder="Tell us about your project..."
                 rows={6}
                 required
+                className="bg-transparent border-border/40 focus:border-primary/50 transition-colors resize-none"
               />
             </div>
 
-            <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90" disabled={isSubmitting}>
-              {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...</> : "Send Message"}
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full bg-transparent border border-primary/40 text-primary hover:bg-primary/10 text-xs tracking-[0.2em] uppercase font-light py-6 transition-all duration-500"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...
+                </>
+              ) : (
+                "Send Message"
+              )}
             </Button>
           </form>
         </div>

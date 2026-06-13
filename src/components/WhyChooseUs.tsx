@@ -14,39 +14,60 @@ const features = [
   {
     icon: TrendingUp,
     title: "Innovation & Precision",
-    description: "Blending traditional techniques with cutting-edge automation and AI for unmatched quality and efficiency.",
+    description: "Blending traditional techniques with cutting-edge automation for unmatched quality and efficiency.",
   },
 ];
 
 const WhyChooseUs = () => {
   return (
-    <section className="py-24 bg-background">
-      <div className="container mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-primary">
-            Why Choose Capricorn Drapery
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Barbados' most trusted luxury drapery and soft furnishings company
+    <section className="py-28 bg-background relative overflow-hidden">
+      {/* Subtle background texture */}
+      <div
+        className="absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: `radial-gradient(circle at 1px 1px, hsl(40 55% 50%) 1px, transparent 0)`,
+          backgroundSize: "40px 40px",
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="container mx-auto px-6 lg:px-8 relative z-10">
+        {/* Section header */}
+        <div className="text-center mb-20">
+          <p className="text-xs tracking-[0.4em] uppercase text-primary/60 mb-6 animate-fade-up">
+            Why Capricorn
           </p>
+          <div className="gold-line w-12 mx-auto mb-8 animate-fade-up" style={{ animationDelay: "0.1s" }} />
+          <h2
+            className="font-display text-3xl md:text-5xl font-bold text-foreground animate-fade-up"
+            style={{ animationDelay: "0.15s" }}
+          >
+            Why Choose
+            <br />
+            <span className="font-light italic text-foreground/70">Capricorn Drapery</span>
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto">
+        {/* Feature cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px max-w-5xl mx-auto bg-border/30">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
               <div
                 key={feature.title}
-                className="text-center animate-fade-up"
-                style={{ animationDelay: `${index * 0.15}s` }}
+                className="bg-background p-10 md:p-12 text-center group animate-fade-up hover:bg-muted/30 transition-colors duration-500"
+                style={{ animationDelay: `${0.2 + index * 0.1}s` }}
               >
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-6">
-                  <Icon className="w-10 h-10 text-primary" />
+                <div className="inline-flex items-center justify-center w-14 h-14 mb-8">
+                  <Icon
+                    className="w-7 h-7 text-primary/60 group-hover:text-primary transition-colors duration-500"
+                    strokeWidth={1.5}
+                  />
                 </div>
-                <h3 className="font-display text-2xl font-semibold mb-4">
+                <h3 className="font-display text-lg font-semibold mb-4 tracking-wide">
                   {feature.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   {feature.description}
                 </p>
               </div>
