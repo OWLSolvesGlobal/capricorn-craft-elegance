@@ -6,13 +6,19 @@ import headboardsImg from "@/assets/headboards.jpg";
 import bedskirtsImg from "@/assets/bedskirts.jpg";
 import loungersImg from "@/assets/loungers.jpg";
 import upholsteryImg from "@/assets/upholstery.jpg";
+import caneChairImg from "@/assets/cane-chair-blue.jpg";
+import chairsComparisonImg from "@/assets/chairs-comparison.jpg";
+import luxuryBathroomImg from "@/assets/luxury-bathroom.jpg";
 
 const galleryImages = [
+  { src: caneChairImg, alt: "Hand-upholstered bergère cane chair in herringbone blue fabric by Capricorn Drapery", label: "Cane Chair Upholstery" },
   { src: curtainsImg, alt: "Luxury custom curtains installed in Barbados hotel by Capricorn Drapery", label: "Curtains" },
+  { src: luxuryBathroomImg, alt: "Luxury marble bathroom with custom soft furnishings by Capricorn Drapery Barbados", label: "Luxury Installation" },
+  { src: chairsComparisonImg, alt: "Bespoke cane chair reupholstery in blue and cream herringbone fabric by Capricorn Drapery", label: "Bespoke Reupholstery" },
   { src: blindsImg, alt: "Custom window blinds and treatments by Capricorn Drapery Barbados", label: "Blinds" },
   { src: headboardsImg, alt: "Bespoke upholstered headboard crafted by Capricorn Drapery", label: "Headboards" },
-  { src: bedskirtsImg, alt: "Elegant tailored bed skirts for luxury Barbados residences", label: "Bed Skirts" },
   { src: loungersImg, alt: "Resort-quality lounger pads for Caribbean hotels and resorts", label: "Lounger Pads" },
+  { src: bedskirtsImg, alt: "Elegant tailored bed skirts for luxury Barbados residences", label: "Bed Skirts" },
   { src: upholsteryImg, alt: "Premium bespoke upholstery services by Capricorn Drapery Barbados", label: "Upholstery" },
 ];
 
@@ -41,7 +47,7 @@ const Gallery = () => {
         {/* Masonry-style grid */}
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
           {galleryImages.map((image, index) => {
-            const isLarge = index === 0 || index === 3;
+            const isLarge = index === 0 || index === 3 || index === 6;
             return (
               <button
                 key={image.alt}
