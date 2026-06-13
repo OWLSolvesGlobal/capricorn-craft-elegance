@@ -7,11 +7,11 @@ const About = () => {
         <div className="max-w-4xl mx-auto">
           {/* Section label */}
           <div className="text-center mb-16">
-            <p className="text-xs tracking-[0.4em] uppercase text-primary/60 mb-6 animate-fade-up">
+            <p className="text-xs tracking-[0.4em] uppercase text-primary/80 mb-6 animate-fade-up">
               Our Heritage
             </p>
             <div className="gold-line w-12 mx-auto mb-8 animate-fade-up" style={{ animationDelay: "0.1s" }} />
-            <p className="font-display italic text-base md:text-lg text-primary/70 mb-6 animate-fade-up" style={{ animationDelay: "0.15s" }}>
+            <p className="font-display italic text-base md:text-lg text-primary/85 mb-6 animate-fade-up" style={{ animationDelay: "0.15s" }}>
               {COMPANY_INFO.tagline}
             </p>
             <h2
@@ -22,7 +22,7 @@ const About = () => {
               <br />
               <span className="gold-text-gradient">Drapery Company</span>
               <br />
-              <span className="text-foreground/60 text-2xl md:text-3xl font-light">Since 1988</span>
+              <span className="text-foreground/75 text-2xl md:text-3xl font-light">Since 1988</span>
             </h2>
           </div>
 
@@ -63,21 +63,21 @@ const About = () => {
           >
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-display font-bold gold-text-gradient">35+</div>
-              <div className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-2">
+              <div className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground/90 mt-2">
                 Years of Excellence
               </div>
             </div>
             <div className="h-10 w-px bg-border" />
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-display font-bold gold-text-gradient">100+</div>
-              <div className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-2">
+              <div className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground/90 mt-2">
                 Luxury Projects
               </div>
             </div>
             <div className="h-10 w-px bg-border" />
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-display font-bold gold-text-gradient">5-Star</div>
-              <div className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-2">
+              <div className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground/90 mt-2">
                 Hotel Standard
               </div>
             </div>

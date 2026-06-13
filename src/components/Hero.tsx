@@ -80,11 +80,12 @@ const Hero = () => {
         />
 
         <p
-          className="text-xs md:text-sm tracking-[0.4em] uppercase mb-6 animate-fade-up"
+          className="text-sm md:text-lg tracking-[0.3em] uppercase mb-6 animate-fade-up font-medium"
           style={{
             animationDelay: "0.15s",
-            color: "hsl(40 55% 50%)",
-            letterSpacing: "0.4em",
+            color: "hsl(40 55% 55%)",
+            letterSpacing: "0.3em",
+            textShadow: "0 2px 12px hsl(30 15% 6% / 0.8)",
           }}
         >
           {COMPANY_INFO.tagline}
@@ -111,14 +112,14 @@ const Hero = () => {
         />
 
         <p
-          className="text-lg md:text-xl text-white/70 mb-4 font-light tracking-wide animate-fade-up"
+          className="text-lg md:text-xl text-white/85 mb-4 font-light tracking-wide animate-fade-up"
           style={{ animationDelay: "0.5s" }}
         >
           Master Craftsmanship in Custom Soft Furnishings Since 1988
         </p>
 
         <p
-          className="text-sm md:text-base text-white/50 mb-12 tracking-wider uppercase animate-fade-up"
+          className="text-sm md:text-base text-white/65 mb-12 tracking-wider uppercase animate-fade-up"
           style={{ animationDelay: "0.6s" }}
         >
           Trusted by 5-Star Hotels &amp; Luxury Residences

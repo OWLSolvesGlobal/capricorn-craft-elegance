@@ -84,7 +84,7 @@ const Contact = () => {
       <div className="container mx-auto px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-20">
-          <p className="text-xs tracking-[0.4em] uppercase text-primary/60 mb-6 animate-fade-up">
+          <p className="text-xs tracking-[0.4em] uppercase text-primary/80 mb-6 animate-fade-up">
             Get In Touch
           </p>
           <div className="gold-line w-12 mx-auto mb-8 animate-fade-up" style={{ animationDelay: "0.1s" }} />
@@ -94,7 +94,7 @@ const Contact = () => {
           >
             Free Drapery
             <br />
-            <span className="font-light italic text-foreground/70">Consultation</span>
+            <span className="font-light italic text-foreground/80">Consultation</span>
           </h2>
           <p
             className="text-base text-muted-foreground max-w-lg mx-auto mt-6 animate-fade-up"
@@ -110,10 +110,10 @@ const Contact = () => {
             <div className="space-y-6">
               <div className="flex items-start space-x-5 group">
                 <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-5 h-5 text-primary/50 group-hover:text-primary transition-colors" strokeWidth={1.5} />
+                  <MapPin className="w-5 h-5 text-primary/70 group-hover:text-primary transition-colors" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-xs tracking-[0.15em] uppercase text-primary/50 mb-1">Location</p>
+                  <p className="text-xs tracking-[0.15em] uppercase text-primary/70 mb-1">Location</p>
                   <a
                     href="https://www.google.com/maps/place/Capricorn+Drapery/@13.0936896,-59.5883481,17z"
                     target="_blank"
@@ -129,20 +129,20 @@ const Contact = () => {
 
               <div className="flex items-start space-x-5 group">
                 <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-5 h-5 text-primary/50 group-hover:text-primary transition-colors" strokeWidth={1.5} />
+                  <Phone className="w-5 h-5 text-primary/70 group-hover:text-primary transition-colors" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-xs tracking-[0.15em] uppercase text-primary/50 mb-1">Phone</p>
+                  <p className="text-xs tracking-[0.15em] uppercase text-primary/70 mb-1">Phone</p>
                   <p className="text-sm text-foreground/70">+1 (246) 426-1558</p>
                 </div>
               </div>
 
               <div className="flex items-start space-x-5 group">
                 <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-5 h-5 text-primary/50 group-hover:text-primary transition-colors" strokeWidth={1.5} />
+                  <Mail className="w-5 h-5 text-primary/70 group-hover:text-primary transition-colors" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-xs tracking-[0.15em] uppercase text-primary/50 mb-1">Email</p>
+                  <p className="text-xs tracking-[0.15em] uppercase text-primary/70 mb-1">Email</p>
                   <p className="text-sm text-foreground/70">info@capricorndrapery.com</p>
                 </div>
               </div>
@@ -151,7 +151,7 @@ const Contact = () => {
             <div className="gold-line" />
 
             <div>
-              <p className="text-xs tracking-[0.15em] uppercase text-primary/50 mb-4">Business Hours</p>
+              <p className="text-xs tracking-[0.15em] uppercase text-primary/70 mb-4">Business Hours</p>
               <div className="space-y-2 text-sm text-foreground/60">
                 <p>Monday – Friday: 8:00 AM – 5:00 PM</p>
                 <p>Saturday: By Appointment</p>
@@ -191,7 +191,7 @@ const Contact = () => {
             />
 
             <div>
-              <label htmlFor="name" className="block text-xs tracking-[0.15em] uppercase text-foreground/50 mb-3">
+              <label htmlFor="name" className="block text-xs tracking-[0.15em] uppercase text-foreground/65 mb-3">
                 Name *
               </label>
               <Input
@@ -206,7 +206,7 @@ const Contact = () => {
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-xs tracking-[0.15em] uppercase text-foreground/50 mb-3">
+              <label htmlFor="email" className="block text-xs tracking-[0.15em] uppercase text-foreground/65 mb-3">
                 Email *
               </label>
               <Input
@@ -221,7 +221,7 @@ const Contact = () => {
             </div>
 
             <div>
-              <label htmlFor="projectType" className="block text-xs tracking-[0.15em] uppercase text-foreground/50 mb-3">
+              <label htmlFor="projectType" className="block text-xs tracking-[0.15em] uppercase text-foreground/65 mb-3">
                 Project Type
               </label>
               <Input
@@ -235,7 +235,7 @@ const Contact = () => {
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-xs tracking-[0.15em] uppercase text-foreground/50 mb-3">
+              <label htmlFor="message" className="block text-xs tracking-[0.15em] uppercase text-foreground/65 mb-3">
                 Message *
               </label>
               <Textarea

@@ -25,7 +25,7 @@ const Footer = () => {
             <div className="flex items-center mb-6">
               <img src={logo} alt="Capricorn Drapery" className="h-20 w-20 rounded-lg bg-white/90 p-1" />
             </div>
-            <p className="font-display text-sm italic text-foreground/60 mb-3">
+            <p className="font-display text-sm italic text-foreground/75 mb-3">
               {COMPANY_INFO.tagline}
             </p>
             <p className="text-xs text-muted-foreground leading-relaxed max-w-sm">
@@ -78,7 +78,7 @@ const Footer = () => {
         <div className="gold-line mt-12 mb-8" />
         <div className="flex flex-col md:flex-row justify-between items-center text-xs text-muted-foreground">
           <p>&copy; {currentYear} Capricorn Drapery. All rights reserved.</p>
-          <p className="mt-2 md:mt-0 text-muted-foreground/50">
+          <p className="mt-2 md:mt-0 text-muted-foreground/70">
             Master craftsmanship in luxury soft furnishings since 1988
           </p>
         </div>

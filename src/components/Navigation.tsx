@@ -87,7 +87,7 @@ const Navigation = () => {
 
             <button
               onClick={() => window.location.href = "/login"}
-              className="text-xs tracking-[0.15em] uppercase font-light px-5 py-2 text-foreground/50 hover:text-foreground transition-colors duration-300 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ml-1"
+              className="text-xs tracking-[0.15em] uppercase font-light px-5 py-2 text-foreground/65 hover:text-foreground transition-colors duration-300 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ml-1"
             >
               Login
             </button>

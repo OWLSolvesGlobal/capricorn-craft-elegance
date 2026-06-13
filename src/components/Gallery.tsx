@@ -24,7 +24,7 @@ const Gallery = () => {
       <div className="container mx-auto px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-20">
-          <p className="text-xs tracking-[0.4em] uppercase text-primary/60 mb-6 animate-fade-up">
+          <p className="text-xs tracking-[0.4em] uppercase text-primary/80 mb-6 animate-fade-up">
             Our Work
           </p>
           <div className="gold-line w-12 mx-auto mb-8 animate-fade-up" style={{ animationDelay: "0.1s" }} />
@@ -34,7 +34,7 @@ const Gallery = () => {
           >
             Luxury Drapery
             <br />
-            <span className="font-light italic text-foreground/70">Portfolio</span>
+            <span className="font-light italic text-foreground/80">Portfolio</span>
           </h2>
         </div>
 

@@ -25,7 +25,7 @@ const Testimonials = () => {
       <div className="container mx-auto px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-20">
-          <p className="text-xs tracking-[0.4em] uppercase text-primary/60 mb-6 animate-fade-up">
+          <p className="text-xs tracking-[0.4em] uppercase text-primary/80 mb-6 animate-fade-up">
             Trusted Partners
           </p>
           <div className="gold-line w-12 mx-auto mb-8 animate-fade-up" style={{ animationDelay: "0.1s" }} />
@@ -35,7 +35,7 @@ const Testimonials = () => {
           >
             Trusted Across
             <br />
-            <span className="font-light italic text-foreground/70">Barbados' Hospitality Sector</span>
+            <span className="font-light italic text-foreground/80">Barbados' Hospitality Sector</span>
           </h2>
         </div>
 
@@ -56,7 +56,7 @@ const Testimonials = () => {
               </div>
 
               <div className="relative">
-                <p className="text-base text-foreground/80 italic leading-[1.9] mb-8 font-light">
+                <p className="text-base text-foreground/90 italic leading-[1.9] mb-8 font-light">
                   "{testimonial.quote}"
                 </p>
 
