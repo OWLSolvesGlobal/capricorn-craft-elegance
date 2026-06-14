@@ -6,6 +6,7 @@ import Craftsmanship from "@/components/Craftsmanship";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
 import Gallery from "@/components/Gallery";
+import VideoShowcase from "@/components/VideoShowcase";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -38,6 +39,7 @@ const Index = () => {
         <WhyChooseUs />
         <Testimonials />
         <Gallery />
+        <VideoShowcase />
         <Contact />
       </main>
       <Footer />
