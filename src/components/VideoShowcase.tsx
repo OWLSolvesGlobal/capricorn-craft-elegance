@@ -85,6 +85,7 @@ const VideoCard = ({
           loop
           playsInline
           preload="metadata"
+          aria-label={`${video.title}: ${video.description}`}
           className="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-105"
         />
 
@@ -101,7 +102,7 @@ const VideoCard = ({
         <button
           onClick={togglePlay}
           className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center bg-black/40 backdrop-blur-sm border border-white/20 text-white/70 hover:text-white hover:border-primary/40 transition-all duration-300 rounded-full opacity-0 group-hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          aria-label={isPlaying ? "Pause video" : "Play video"}
+          aria-label={isPlaying ? `Pause ${video.title} video` : `Play ${video.title} video`}
         >
           {isPlaying ? (
             <Pause size={14} strokeWidth={1.5} />
@@ -122,7 +123,7 @@ const VideoCard = ({
         </div>
 
         {/* Playing indicator */}
-        <div className="absolute top-4 left-4 flex items-center space-x-1.5 opacity-60">
+        <div className="absolute top-4 left-4 flex items-center space-x-1.5 opacity-60" aria-hidden="true">
           {isPlaying && isVisible && (
             <>
               <div className="w-0.5 h-3 bg-primary/80 animate-pulse" style={{ animationDuration: "0.8s" }} />
@@ -138,7 +139,7 @@ const VideoCard = ({
 
 const VideoShowcase = () => {
   return (
-    <section className="py-28 bg-muted/20">
+    <section aria-labelledby="video-showcase-heading" className="py-28 bg-muted/20">
       <div className="container mx-auto px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-20">
@@ -150,6 +151,7 @@ const VideoShowcase = () => {
             style={{ animationDelay: "0.1s" }}
           />
           <h2
+            id="video-showcase-heading"
             className="font-display text-3xl md:text-5xl font-bold text-foreground animate-fade-up"
             style={{ animationDelay: "0.15s" }}
           >

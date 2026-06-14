@@ -11,15 +11,15 @@ import chairsComparisonImg from "@/assets/chairs-comparison.jpg";
 import luxuryBathroomImg from "@/assets/luxury-bathroom.jpg";
 
 const galleryImages = [
-  { src: caneChairImg, alt: "Hand-upholstered bergère cane chair in herringbone blue fabric by Capricorn Drapery", label: "Cane Chair Upholstery" },
-  { src: curtainsImg, alt: "Luxury custom curtains installed in Barbados hotel by Capricorn Drapery", label: "Curtains" },
-  { src: luxuryBathroomImg, alt: "Luxury marble bathroom with custom soft furnishings by Capricorn Drapery Barbados", label: "Luxury Installation" },
-  { src: chairsComparisonImg, alt: "Bespoke cane chair reupholstery in blue and cream herringbone fabric by Capricorn Drapery", label: "Bespoke Reupholstery" },
-  { src: blindsImg, alt: "Custom window blinds and treatments by Capricorn Drapery Barbados", label: "Blinds" },
-  { src: headboardsImg, alt: "Bespoke upholstered headboard crafted by Capricorn Drapery", label: "Headboards" },
-  { src: loungersImg, alt: "Resort-quality lounger pads for Caribbean hotels and resorts", label: "Lounger Pads" },
-  { src: bedskirtsImg, alt: "Elegant tailored bed skirts for luxury Barbados residences", label: "Bed Skirts" },
-  { src: upholsteryImg, alt: "Premium bespoke upholstery services by Capricorn Drapery Barbados", label: "Upholstery" },
+  { src: caneChairImg, alt: "Luxury marble bathroom with vaulted wood ceiling, dual rain showers, freestanding bathtub, and custom roman blinds by Capricorn Drapery Barbados", label: "Luxury Bathroom" },
+  { src: curtainsImg, alt: "Floor-length champagne satin curtains with sheer voile backing in a luxury hotel suite by Capricorn Drapery Barbados", label: "Curtains" },
+  { src: luxuryBathroomImg, alt: "Before and after: bergère cane chair reupholstered in teal blue herringbone and cream herringbone fabric by Capricorn Drapery", label: "Cane Chair Reupholstery" },
+  { src: chairsComparisonImg, alt: "Hand-upholstered bergère cane chair with dark wood frame and teal blue herringbone fabric on brass casters by Capricorn Drapery", label: "Cane Chair Upholstery" },
+  { src: blindsImg, alt: "Woven roman blinds in natural tones fitted to a large window in a modern living room by Capricorn Drapery Barbados", label: "Roman Blinds" },
+  { src: headboardsImg, alt: "Diamond-tufted upholstered headboard in golden champagne fabric with decorative cushions in a luxury hotel bedroom by Capricorn Drapery", label: "Headboards" },
+  { src: loungersImg, alt: "Custom poolside daybed with fitted cushion pads and scatter pillows at a Caribbean beachfront resort by Capricorn Drapery Barbados", label: "Lounger Pads" },
+  { src: bedskirtsImg, alt: "Tailored ivory bed skirt with gathered pleats on a luxury hotel bed with crisp white linen by Capricorn Drapery Barbados", label: "Bed Skirts" },
+  { src: upholsteryImg, alt: "Luxury sitting room with bespoke upholstered armchairs and ottoman in champagne fabric, dark wood panelling, and full-length drapes by Capricorn Drapery", label: "Bespoke Upholstery" },
 ];
 
 const Gallery = () => {
@@ -124,7 +124,7 @@ const Gallery = () => {
                 className={`w-2 h-2 rounded-full transition-all duration-300 focus:outline-none ${
                   idx === lightboxIndex ? "bg-primary w-6" : "bg-white/30 hover:bg-white/60"
                 }`}
-                aria-label={`View image ${idx + 1}`}
+                aria-label={`View ${galleryImages[idx].label}, image ${idx + 1} of ${galleryImages.length}`}
               />
             ))}
           </div>
