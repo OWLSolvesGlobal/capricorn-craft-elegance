@@ -180,6 +180,101 @@ function buildClientDetail(d: SheetData, name: string) {
   };
 }
 
+function buildProjects(d: SheetData) {
+  type Project = {
+    id: string; client: string; description: string;
+    quoteRef: string; quoteDate: string; quoteTotal: number; quoteStatus: string;
+    invoiceRef: string; invoiceDate: string; dueDate: string; invoiceTotal: number; invoiceStatus: string;
+    receiptRef: string; receiptDate: string; receiptAmount: number; method: string;
+  };
+  const projects: Project[] = [];
+  const usedInvoices = new Set<string>();
+
+  for (const q of d.Quotes) {
+    const quoteNum = get(q, "Quote Number").trim();
+    if (!quoteNum) continue;
+    const inv = d.Invoices.find((r) => get(r, "Quote Number").trim() === quoteNum);
+    let rec: Row | undefined;
+    if (inv) {
+      const invNum = get(inv, "Invoice Number").trim();
+      usedInvoices.add(invNum);
+      rec = d.Receipts.find((r) => get(r, "Invoice Number").trim() === invNum);
+    }
+    projects.push({
+      id: quoteNum,
+      client: get(q, "Client Name"),
+      description: get(q, "Project / Description", "Project/Description", "Description"),
+      quoteRef: quoteNum,
+      quoteDate: get(q, "Date"),
+      quoteTotal: toNum(get(q, "Total")),
+      quoteStatus: get(q, "Status"),
+      invoiceRef: inv ? get(inv, "Invoice Number") : "",
+      invoiceDate: inv ? get(inv, "Date Issued", "Date") : "",
+      dueDate: inv ? get(inv, "Due Date") : "",
+      invoiceTotal: inv ? toNum(get(inv, "Total")) : 0,
+      invoiceStatus: inv ? get(inv, "Status") : "",
+      receiptRef: rec ? get(rec, "Receipt Number") : "",
+      receiptDate: rec ? get(rec, "Date") : "",
+      receiptAmount: rec ? toNum(get(rec, "Amount Received", "Amount")) : 0,
+      method: rec ? get(rec, "Method") : "",
+    });
+  }
+
+  for (const inv of d.Invoices) {
+    const invNum = get(inv, "Invoice Number").trim();
+    if (!invNum || usedInvoices.has(invNum)) continue;
+    const rec = d.Receipts.find((r) => get(r, "Invoice Number").trim() === invNum);
+    projects.push({
+      id: invNum,
+      client: get(inv, "Client Name"),
+      description: "",
+      quoteRef: get(inv, "Quote Number"),
+      quoteDate: "",
+      quoteTotal: 0,
+      quoteStatus: "",
+      invoiceRef: invNum,
+      invoiceDate: get(inv, "Date Issued", "Date"),
+      dueDate: get(inv, "Due Date"),
+      invoiceTotal: toNum(get(inv, "Total")),
+      invoiceStatus: get(inv, "Status"),
+      receiptRef: rec ? get(rec, "Receipt Number") : "",
+      receiptDate: rec ? get(rec, "Date") : "",
+      receiptAmount: rec ? toNum(get(rec, "Amount Received", "Amount")) : 0,
+      method: rec ? get(rec, "Method") : "",
+    });
+  }
+
+  projects.sort((a, b) => {
+    const ac = !!a.receiptDate, bc = !!b.receiptDate;
+    if (ac !== bc) return ac ? 1 : -1;
+    const aD = a.quoteDate || a.invoiceDate, bD = b.quoteDate || b.invoiceDate;
+    return (Date.parse(bD) || 0) - (Date.parse(aD) || 0);
+  });
+
+  const q2i: number[] = [], i2r: number[] = [], cyc: number[] = [];
+  for (const p of projects) {
+    const qT = p.quoteDate ? Date.parse(p.quoteDate) : NaN;
+    const iT = p.invoiceDate ? Date.parse(p.invoiceDate) : NaN;
+    const rT = p.receiptDate ? Date.parse(p.receiptDate) : NaN;
+    if (!isNaN(qT) && !isNaN(iT)) { const days = Math.floor((iT - qT) / 86_400_000); if (days >= 0) q2i.push(days); }
+    if (!isNaN(iT) && !isNaN(rT)) { const days = Math.floor((rT - iT) / 86_400_000); if (days >= 0) i2r.push(days); }
+    if (!isNaN(qT) && !isNaN(rT)) { const days = Math.floor((rT - qT) / 86_400_000); if (days >= 0) cyc.push(days); }
+  }
+  const avg = (arr: number[]) => arr.length ? Math.round(arr.reduce((s, v) => s + v, 0) / arr.length) : null;
+
+  return {
+    projects,
+    metrics: {
+      avgQuoteToInvoice: avg(q2i),
+      avgInvoiceToReceipt: avg(i2r),
+      avgTotalCycle: avg(cyc),
+      totalProjects: projects.length,
+      inProgress: projects.filter((p) => !p.receiptDate).length,
+      completed: projects.filter((p) => !!p.receiptDate).length,
+    },
+  };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -206,6 +301,7 @@ Deno.serve(async (req) => {
     let payload: unknown;
     if (action === "summary") payload = buildSummary(data);
     else if (action === "clients") payload = { clients: buildClientList(data) };
+    else if (action === "projects") payload = buildProjects(data);
     else if (action === "client") {
       const name = url.searchParams.get("name") ?? "";
       if (!name) {

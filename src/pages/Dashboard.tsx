@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, FileText, Receipt, Wallet, Search, RefreshCw } from "lucide-react";
+import ProjectGantt, { type ProjectsData } from "@/components/ProjectGantt";
 
 interface SummaryResponse {
   totals: {
@@ -25,6 +26,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [summary, setSummary] = useState<SummaryResponse | null>(null);
+  const [projectsData, setProjectsData] = useState<ProjectsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
 
@@ -32,19 +34,24 @@ const Dashboard = () => {
     setLoading(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/sheets-read?action=summary`;
-      const res = await fetch(url, {
-        headers: {
-          Authorization: `Bearer ${session?.access_token ?? ""}`,
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        },
-      });
-      if (!res.ok) {
-        const msg = await res.text();
+      const headers = {
+        Authorization: `Bearer ${session?.access_token ?? ""}`,
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+      };
+      const base = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/sheets-read`;
+      const [summaryRes, projectsRes] = await Promise.all([
+        fetch(`${base}?action=summary`, { headers }),
+        fetch(`${base}?action=projects`, { headers }),
+      ]);
+      if (!summaryRes.ok) {
+        const msg = await summaryRes.text();
         toast({ title: "Could not load sheet", description: msg, variant: "destructive" });
         return;
       }
-      setSummary((await res.json()) as SummaryResponse);
+      setSummary(await summaryRes.json() as SummaryResponse);
+      if (projectsRes.ok) {
+        setProjectsData(await projectsRes.json() as ProjectsData);
+      }
     } catch (e) {
       toast({ title: "Network error", description: e instanceof Error ? e.message : String(e), variant: "destructive" });
     } finally {
@@ -113,6 +120,9 @@ const Dashboard = () => {
                 </div>
               </div>
             </section>
+
+            {/* Project Timeline */}
+            {projectsData && <ProjectGantt data={projectsData} />}
 
             {/* Recent */}
             <section aria-labelledby="recent-heading">
