@@ -1,73 +1,32 @@
-# Welcome to your Lovable project
+# Capricorn Drapery website
 
-## Project info
+The public website for Capricorn Drapery, Barbados (capricorndrapery.com).
+The client portal is being built in this repository.
 
-**URL**: https://lovable.dev/projects/3a3260c2-2831-4d53-b201-faf70cc84396
+## What is here
 
-## How can I edit this code?
+| Folder | What it is |
+|---|---|
+| `src/` | The website (React, Vite, Tailwind) |
+| `public/` | Files copied to the site as they are (robots.txt, sitemap, icons) |
+| `docs/` | Plain-English notes: change log and runbook |
 
-There are several ways of editing your application.
+## Working on it
 
-**Use Lovable**
+You need [Bun](https://bun.sh) installed.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/3a3260c2-2831-4d53-b201-faf70cc84396) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+bun install --frozen-lockfile   # install the exact package versions
+bun run dev                     # preview on http://localhost:8080
+bun run build                   # build the site into dist/
 ```
 
-**Edit a file directly in GitHub**
+## Publishing
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Publishing is done from GitHub, never by copying files by hand. A change goes to
+the test address first; the live site is updated only after someone has checked
+the test address and approved it. See `docs/RUNBOOK.md`.
 
-**Use GitHub Codespaces**
+## Contact form
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/3a3260c2-2831-4d53-b201-faf70cc84396) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Enquiries are sent through Web3Forms to the company inbox. No copy is kept elsewhere.
