@@ -1,1 +1,0 @@
-DROP POLICY IF EXISTS "Authenticated users can view quote images" ON storage.objects;
