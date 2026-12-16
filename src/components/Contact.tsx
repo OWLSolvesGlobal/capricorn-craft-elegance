@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
 import { Mail, Phone, MapPin, Loader2 } from "lucide-react";
 
 const Contact = () => {
@@ -54,13 +53,6 @@ const Contact = () => {
       });
 
       if (!web3Response.ok) throw new Error("Web3Forms submission failed");
-
-      await supabase.from("contact_submissions").insert({
-        name: formData.name,
-        email: formData.email,
-        message: formData.message,
-        project_type: formData.projectType || null,
-      });
 
       toast({
         title: "Message Sent!",
