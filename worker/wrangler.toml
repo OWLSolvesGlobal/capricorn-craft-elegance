@@ -1,0 +1,28 @@
+# Capricorn Drapery client portal backend.
+# Real database and storage ids are filled in when the Cloudflare account is
+# connected (Phase 0, step 7). Secrets are never written in this file.
+name = "capricorn-portal-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+send_metrics = false
+
+[vars]
+APP_ENV = "local"
+MAIL_MODE = "log"            # "log" = write to the email log, send nothing
+ALLOWED_ORIGINS = "http://localhost:8080,http://127.0.0.1:8080"
+PORTAL_URL = "http://localhost:8080"
+STAFF_EMAIL_DOMAIN = "capricorndrapery.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "capricorn-portal-local"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "DOCS"
+bucket_name = "capricorn-portal-local"
+
+[triggers]
+crons = ["17 6 * * *"]       # daily backup, 06:17 UTC (02:17 in Barbados)
