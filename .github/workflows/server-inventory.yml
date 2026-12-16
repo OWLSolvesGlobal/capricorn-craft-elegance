@@ -1,0 +1,30 @@
+# Lists the files on the DreamHost test and live folders (names, sizes, dates
+# only; nothing is downloaded or changed). Run it by hand from the Actions tab
+# before the first publish, so we know which files exist only on the server.
+
+name: List files on DreamHost
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List files
+        env:
+          HOST: ${{ secrets.DREAMHOST_HOST }}
+          USER: ${{ secrets.DREAMHOST_USER }}
+          PASS: ${{ secrets.DREAMHOST_PASSWORD }}
+          LIVE: ${{ secrets.DREAMHOST_LIVE_PATH }}
+          TEST: ${{ secrets.DREAMHOST_TEST_PATH }}
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null
+          mkdir -p ~/.ssh && ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          for DIR in "$LIVE" "$TEST"; do
+            echo "===== $DIR"
+            lftp -u "$USER","$PASS" "sftp://$HOST" -e "set sftp:auto-confirm no; cls -l --sort=name $DIR/; cls -l $DIR/assets/ | head -50; bye" || true
+          done

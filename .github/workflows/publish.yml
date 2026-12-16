@@ -1,0 +1,128 @@
+# Publishes the website to DreamHost.
+#
+# 1. Every push builds the site and runs the checks.
+# 2. The build is copied to the TEST address.
+# 3. Only for the main branch: the LIVE job waits for a person to approve it in
+#    GitHub (Actions -> the run -> "Review deployments"), then copies the same
+#    build to the live site.
+#
+# Files are only added or replaced, never deleted, so files that exist only on
+# the server (for example images uploaded by hand) are left alone.
+#
+# Secrets (GitHub -> Settings -> Secrets and variables -> Actions):
+#   DREAMHOST_HOST        SFTP server name, e.g. iad1-shared-b7-01.dreamhost.com
+#   DREAMHOST_USER        SFTP user created for publishing
+#   DREAMHOST_PASSWORD    that user's password
+#   DREAMHOST_TEST_PATH   folder of the test subdomain, e.g. test.capricorndrapery.com
+#   DREAMHOST_LIVE_PATH   folder of the live site, e.g. capricorndrapery.com
+# Variables (same page, "Variables" tab):
+#   TEST_URL              e.g. https://test.capricorndrapery.com
+#   LIVE_URL              https://capricorndrapery.com
+
+name: Publish website
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths-ignore: ["docs/**", "**/*.md", "worker/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-website
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - run: bunx tsc -p tsconfig.app.json --noEmit
+      - run: bun run build
+      - name: Check no Lovable or Supabase traces in the built site
+        run: |
+          if grep -rliE "lovable|supabase" dist; then
+            echo "::error::The built site still mentions Lovable or Supabase"; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 30
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: test
+      url: ${{ vars.TEST_URL }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: dist }
+      - name: Copy to the test address
+        env:
+          HOST: ${{ secrets.DREAMHOST_HOST }}
+          USER: ${{ secrets.DREAMHOST_USER }}
+          PASS: ${{ secrets.DREAMHOST_PASSWORD }}
+          DEST: ${{ secrets.DREAMHOST_TEST_PATH }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$DEST" ]; then
+            echo "::warning::DreamHost secrets are not set yet; nothing was published."; exit 0
+          fi
+          sudo apt-get install -y -qq lftp > /dev/null
+          mkdir -p ~/.ssh && ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # Assets first, then the pages that point to them, so visitors never
+          # get a page whose files are not there yet.
+          lftp -u "$USER","$PASS" "sftp://$HOST" -e "
+            set sftp:auto-confirm no; set net:max-retries 3;
+            mirror --reverse --verbose --no-perms --exclude-glob .htaccess dist/assets $DEST/assets;
+            mirror --reverse --verbose --no-perms --exclude-glob .htaccess --exclude-glob assets/ dist $DEST;
+            bye"
+      - name: Check the test address
+        if: ${{ vars.TEST_URL != '' }}
+        run: |
+          curl -fsS "${{ vars.TEST_URL }}/" -o index.html
+          JS=$(grep -o '/assets/index-[^"]*\.js' index.html | head -1)
+          test -n "$JS" && curl -fsS "${{ vars.TEST_URL }}$JS" -o /dev/null
+          echo "Test address is serving $JS"
+
+  live:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: live
+      url: ${{ vars.LIVE_URL }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: dist }
+      - name: Copy to the live site
+        env:
+          HOST: ${{ secrets.DREAMHOST_HOST }}
+          USER: ${{ secrets.DREAMHOST_USER }}
+          PASS: ${{ secrets.DREAMHOST_PASSWORD }}
+          DEST: ${{ secrets.DREAMHOST_LIVE_PATH }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$DEST" ]; then
+            echo "::error::DreamHost secrets are not set"; exit 1
+          fi
+          sudo apt-get install -y -qq lftp > /dev/null
+          mkdir -p ~/.ssh && ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          lftp -u "$USER","$PASS" "sftp://$HOST" -e "
+            set sftp:auto-confirm no; set net:max-retries 3;
+            mirror --reverse --verbose --no-perms --exclude-glob .htaccess dist/assets $DEST/assets;
+            mirror --reverse --verbose --no-perms --exclude-glob .htaccess --exclude-glob assets/ dist $DEST;
+            bye"
+      - name: Check the live site
+        if: ${{ vars.LIVE_URL != '' }}
+        run: |
+          curl -fsS "${{ vars.LIVE_URL }}/" -o index.html
+          JS=$(grep -o '/assets/index-[^"]*\.js' index.html | head -1)
+          test -n "$JS" && curl -fsS "${{ vars.LIVE_URL }}$JS" -o /dev/null
+          echo "Live site is serving $JS"
