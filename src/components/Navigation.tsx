@@ -85,12 +85,6 @@ const Navigation = () => {
               Contact Us
             </button>
 
-            <button
-              onClick={() => window.location.href = "/login"}
-              className="text-xs tracking-[0.15em] uppercase font-light px-5 py-2 text-foreground/65 hover:text-foreground transition-colors duration-300 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ml-1"
-            >
-              Login
-            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -133,12 +127,6 @@ const Navigation = () => {
                 className="text-xs tracking-[0.15em] uppercase font-light text-left py-3 px-2 text-primary hover:text-primary/80 transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Contact Us
-              </button>
-              <button
-                onClick={() => window.location.href = "/login"}
-                className="text-xs tracking-[0.15em] uppercase font-light text-left py-3 px-2 text-foreground/50 hover:text-foreground transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                Staff Login
               </button>
             </div>
           </div>

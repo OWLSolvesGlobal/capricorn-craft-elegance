@@ -5,7 +5,3 @@
 ## Pages
 
 - [Home](/): Overview of Capricorn Drapery's craftsmanship, services, testimonials, gallery and contact details.
-
-## Optional
-
-- [Staff Login](/login): Internal staff login for the quotation system (not for public use).
