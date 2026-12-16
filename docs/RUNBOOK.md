@@ -10,17 +10,17 @@ developer it says so. Sections marked *(coming)* are filled in as each phase is 
    (GitHub → **Actions** → "Publish website").
 3. Open the test address on a computer and on a phone. Check the home page, the
    gallery, the videos and the contact form.
-4. If it is right: in the same GitHub run, click **Review deployments** → tick
-   **live** → **Approve and deploy**. The live site updates within a minute.
-5. If it is wrong: do not approve. Nothing reaches the live site.
+4. If it is right: GitHub → **Actions** → "Publish website" → **Run workflow**.
+   Choose branch **main**, tick **Also publish to the live site**, click
+   **Run workflow**. The live site updates within a few minutes.
+5. If it is wrong: do nothing. Pushing code never changes the live site.
 
 Publishing only adds or replaces files; it never deletes files from the server.
 
 ## Undo a bad publish
 
-Open GitHub → **Actions** → "Publish website", find the last good run on `main`, and
-click **Re-run all jobs**. Approve the live step as usual. *(Developer: or revert the
-commit on `main`.)*
+A developer reverts the bad change on `main`. Check the test address, then publish
+to the live site as above.
 
 ## See which files are on the server
 

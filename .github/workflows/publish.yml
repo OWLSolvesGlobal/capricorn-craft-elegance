@@ -2,9 +2,9 @@
 #
 # 1. Every push builds the site and runs the checks.
 # 2. The build is copied to the TEST address.
-# 3. Only for the main branch: the LIVE job waits for a person to approve it in
-#    GitHub (Actions -> the run -> "Review deployments"), then copies the same
-#    build to the live site.
+# 3. The LIVE site is only updated when a person starts this workflow by hand
+#    (Actions -> Publish website -> Run workflow, branch main, tick
+#    "Also publish to the live site"). Pushing code never updates the live site.
 #
 # Files are only added or replaced, never deleted, so files that exist only on
 # the server (for example images uploaded by hand) are left alone.
@@ -26,6 +26,11 @@ on:
     branches: [main, "claude/**"]
     paths-ignore: ["docs/**", "**/*.md", "worker/**"]
   workflow_dispatch:
+    inputs:
+      publish_live:
+        description: "Also publish to the live site (only after checking the test address)"
+        type: boolean
+        default: false
 
 concurrency:
   group: publish-website
@@ -93,7 +98,7 @@ jobs:
           echo "Test address is serving $JS"
 
   live:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_live
     needs: test
     runs-on: ubuntu-latest
     environment:

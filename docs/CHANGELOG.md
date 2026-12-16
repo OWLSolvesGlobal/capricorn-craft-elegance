@@ -27,7 +27,7 @@ Plain-English record of what changed and why. Newest first.
 6. **Staff "Login" button removed** from the website menu (desktop and phone), and
    from robots.txt and llms.txt. The client portal sign-in arrives in Phase 3.
 7. **Publishing from GitHub** to DreamHost added: test address automatically, live site
-   only after approval in GitHub. Nothing publishes until the DreamHost details are added.
+   only when someone starts it by hand in GitHub. Nothing publishes until the DreamHost details are added.
 8. **Portal backend skeleton** (Cloudflare Worker) with sign-in links, sessions, roles,
    per-person areas, logs, private PDF delivery and a daily backup. 29 automated tests,
    all passing. Not deployed yet. Emails are only logged, never sent.
